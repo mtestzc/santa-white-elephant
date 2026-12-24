@@ -15,11 +15,11 @@ The game is saved in the TV's browser, so a refresh does not lose it.
 
 ## How phones join
 
-GitHub Pages only hosts files, so phones connect straight to the TV's browser with WebRTC. The free public [PeerJS](https://peerjs.com) server introduces the two sides. Some strict Wi-Fi networks block this. If that happens, type the names on the TV, or use the Cloudflare version below.
+GitHub Pages only hosts files, so names travel from the phone to the TV through the free public [PeerJS](https://peerjs.com) server over a secure web socket. If that service is down, type the names on the TV, or use the Cloudflare version below.
 
 ## Optional: run it on Cloudflare
 
-`src/worker.js` is a small server that handles joining without WebRTC. You need Node.js and a free Cloudflare account.
+`src/worker.js` is a small server that handles joining without PeerJS. You need Node.js and a free Cloudflare account.
 
     npm install
     npx wrangler login

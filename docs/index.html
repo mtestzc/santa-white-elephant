@@ -200,7 +200,7 @@ async function openRoom(){try{const r=await call('info');api=r.ok&&(await r.json
  try{if(S.room){const r=await call('rooms/'+S.room.code);if(!r.ok)S.room=null}if(!S.room){const r=await call('rooms','POST',{});if(!r.ok)return;S.room=await r.json();S.players=S.players.filter(p=>!p.remote)}}catch{return}
  save();showQR('join#'+S.room.code)}
 function showQR(path){const u=new URL(path,location.href).href,q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true,margin:0});$('url').textContent=u.replace(/^https?:\/\//,'');$('join').hidden=false}
-// On a static host such as GitHub Pages, phones connect straight to this page with WebRTC (PeerJS finds the two sides).
+// On a static host such as GitHub Pages, phones reach this page through the free PeerJS server.
 let peer=null;const PEER=window.SANTA_PEER||{};
 function openPeer(){if(peer||!window.Peer||!/(^|\.)github\.io$|^localhost$/.test(location.hostname))return;
  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>abc[b%32]).join('');
@@ -208,12 +208,17 @@ function openPeer(){if(peer||!window.Peer||!/(^|\.)github\.io$|^localhost$/.test
  me.on('open',()=>{showQR('join.html#'+code)});
  me.on('disconnected',()=>setTimeout(()=>{if(peer===me&&!me.destroyed)try{me.reconnect()}catch{}},2000));
  me.on('error',e=>{if(!me.open&&['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)&&peer===me){$('join').hidden=true;peer=null;me.destroy();setTimeout(()=>{if(S.phase==='lobby')openPeer()},4000)}});
- me.on('connection',c=>{let used=false;c.on('data',d=>{if(used)return;const n=typeof d?.name==='string'?d.name.trim().replace(/\s+/g,' '):'',no=x=>c.send({error:x});
+ // The name arrives inside the connection request, which travels over a secure web socket.
+ // So joining works even on Wi-Fi that blocks direct connections between devices.
+ const joined=new Map();
+ me.on('connection',c=>{const reply=x=>{const r=me.connect(c.peer,{metadata:x});setTimeout(()=>{r?.close();c.close()},8000)},no=x=>reply({error:x});
+  const raw=c.metadata?.name,n=typeof raw==='string'?raw.trim().replace(/\s+/g,' '):'';
   if(!n||n.length>24)return no('Use a name with 1 to 24 letters.');
+  if(joined.has(c.peer))return reply({name:joined.get(c.peer)});
   if(S.phase!=='lobby')return no('The game already started. Ask the host to add you.');
   if(S.players.length>=60)return no('The bag is full.');
   if(S.players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return no(n+' is already playing. Add your last initial.');
-  used=true;S.players.push({id:uid(),name:n});render();c.send({name:n})})})}
+  joined.set(c.peer,n);S.players.push({id:uid(),name:n});render();reply({name:n})})}
 setInterval(async()=>{if(!api||!S.room||S.phase!=='lobby')return;const code=S.room.code;try{const r=await call('rooms/'+code);if(!r.ok)return;const{players}=await r.json();if(S.phase!=='lobby'||S.room?.code!==code)return;
  const next=[...S.players.filter(p=>!p.remote),...players.map(p=>({id:p.id,name:p.name,remote:true}))];if(JSON.stringify(next)!==JSON.stringify(S.players)){S.players=next;render()}}catch{}},2000);
 // ---- controls ----

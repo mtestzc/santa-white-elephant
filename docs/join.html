@@ -22,9 +22,14 @@ const done=n=>{$('h').textContent=n+', you’re in the bag! Watch the TV.';$('f'
 let was=null;try{was=localStorage.getItem(K)}catch{}
 if(!/^[A-Z2-9]{5}([A-Z2-9]{3})?$/.test(code)){$('h').textContent='Scan the QR code on the TV to join';$('f').hidden=true}else if(was)done(was);
 const viaServer=async name=>(await fetch('api/rooms/'+code+'/players',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name})})).json();
-let peer=null,conn=null;
-const viaPeer=name=>new Promise((ok,bad)=>{const t=setTimeout(()=>fail(),15000),fail=()=>{clearTimeout(t);peer?.destroy();peer=conn=null;bad(Error('no connection'))},send=()=>{conn.off('data');conn.on('data',d=>{clearTimeout(t);ok(d||{})});conn.send({name})};
- if(conn?.open)return send();peer?.destroy();peer=new Peer(window.SANTA_PEER||{});peer.on('error',fail);peer.on('open',()=>{conn=peer.connect('santa-elephant-'+code,{reliable:true});conn.on('open',send);conn.on('close',()=>{conn=null})})});
+let peer=null,answer=null;
+const viaPeer=name=>new Promise((ok,bad)=>{let t=setTimeout(()=>fail(),15000);
+ const fail=()=>{clearTimeout(t);answer=null;peer?.destroy();peer=null;bad(Error('no connection'))},send=()=>peer.connect('santa-elephant-'+code,{metadata:{name}});
+ answer=d=>{clearTimeout(t);answer=null;ok(d||{})};
+ if(peer?.open)return send();
+ peer?.destroy();const me=peer=new Peer(window.SANTA_PEER||{});
+ me.on('open',()=>{if(answer)send()});me.on('connection',c=>answer?.(c.metadata));
+ me.on('error',e=>{if(peer===me&&answer&&e.type!=='webrtc')fail()})});
 $('n').oninput=()=>$('e').textContent='';
 $('f').onsubmit=async e=>{e.preventDefault();const name=$('n').value.trim();if(!name){$('e').textContent='Type your name first.';return}
 $('b').disabled=true;$('b').textContent='Joining';try{const j=await(code.length===8?viaPeer(name):viaServer(name));
