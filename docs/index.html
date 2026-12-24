@@ -59,7 +59,7 @@ input[type=text]{height:48px;width:100%;padding:0 14px;border:0;border-radius:8p
     <div id="join" hidden><div id="qr"></div><div><b>Scan to join</b><p id="url"></p></div></div>
     <form id="addF"><label for="nm">Add a player</label><div class="add"><input type="text" id="nm" maxlength="24" autocomplete="off" aria-describedby="nmE"><button>Add</button></div><p class="err" id="nmE" aria-live="polite"></p></form>
     <div><p id="cnt" style="margin-bottom:8px"></p><ul id="chips"></ul></div>
-    <div><label class="rule"><input type="checkbox" id="rBack" checked>A stolen gift can't be taken straight back</label><label class="rule"><input type="checkbox" id="rFinal" checked>The first player gets one last swap at the end</label></div>
+    <div><label class="rule"><input type="checkbox" id="rOpen" checked>If your gift is stolen, you open a new one</label><label class="rule" id="backRow"><input type="checkbox" id="rBack" checked>A stolen gift can't be taken straight back</label><label class="rule"><input type="checkbox" id="rFinal" checked>The first player gets one last swap at the end</label></div>
     <button id="start" class="main">Start the game</button>
   </section>
 </main>
@@ -107,7 +107,7 @@ button.gift:hover{background:#3d0911;outline:3px solid var(--burlap)}
 <script>
 {
 const $=i=>document.getElementById(i),KEY='santa-white-elephant';
-const fresh=()=>({phase:'lobby',view:'stage',players:[],drawn:[],gifts:[],cur:null,block:null,thefts:{},hist:[],back:true,final:true,room:null});
+const fresh=()=>({phase:'lobby',view:'stage',players:[],drawn:[],gifts:[],cur:null,block:null,thefts:{},hist:[],open:true,back:true,final:true,room:null});
 // phases: lobby, draw (waiting for a name), turn (open or steal), final (first player's swap), done
 let S=fresh(),busy=false,api=false,armed=false,hitId=null;
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.players))S={...S,...o}}catch{}
@@ -131,12 +131,14 @@ function nextStep(){S.cur=null;S.block=null;
  else if(S.final&&S.players.length>1&&S.gifts.some(canSwap)){S.phase='final';S.cur=S.drawn[0]}
  else S.phase='done'}
 const canSwap=g=>g.steals<3&&g.owner!==S.drawn[0];
-const canSteal=g=>g.steals<3&&g.owner!==S.cur&&!(S.back&&S.block===g.id);
+const mustOpen=()=>S.open&&S.block!=null;
+const canSteal=g=>!mustOpen()&&g.steals<3&&g.owner!==S.cur&&!(S.back&&S.block===g.id);
 function openGift(n){mark();S.gifts.push({id:uid(),name:n,owner:S.cur,steals:0});nextStep();bell(1);render()}
 function steal(id){const g=S.gifts.find(x=>x.id===id);if(!g)return;
  if(S.phase==='final'){if(!canSwap(g))return;mark();const mine=S.gifts.find(x=>x.owner===S.cur);if(mine)mine.owner=g.owner;S.thefts[S.cur]=(S.thefts[S.cur]||0)+1;g.owner=S.cur;g.steals++;S.phase='done';S.cur=null}
  else{if(S.phase!=='turn'||!canSteal(g))return;mark();const v=g.owner;S.thefts[S.cur]=(S.thefts[S.cur]||0)+1;g.owner=S.cur;g.steals++;S.block=g.id;S.cur=v}
- $('openF').hidden=true;hitId=id;crack(g.steals);render()}
+ $('openF').hidden=true;hitId=id;crack(g.steals);render();if(S.phase==='turn'&&mustOpen()){showOpen();scrollTo(0,0)}}
+function showOpen(){$('openF').hidden=false;$('gn').value='';$('gnE').textContent='';$('gn').focus()}
 function undo(){const h=S.hist.pop();if(!h||busy)return;Object.assign(S,JSON.parse(h));$('openF').hidden=true;S.view=S.phase==='draw'?'stage':'board';calm();render()}
 // ---- drawing ----
 const COL=[['#1d5a43','#e9c27e'],['#a91d2b','#f6ead2'],['#d9ab6c','#7d1420'],['#23456e','#e7dcc5'],['#f0e4cc','#a91d2b'],['#6d2f52','#e9c27e']];
@@ -147,18 +149,18 @@ function render(){save();
  $('stage').hidden=!stage;$('board').hidden=stage;$('lobby').hidden=!lobby;$('draw').hidden=lobby;$('stage').classList.toggle('lobbyOn',lobby);
  if(lobby){$('cnt').textContent=S.players.length?S.players.length+(S.players.length===1?' player':' players')+' in the bag':'No players yet';
   $('chips').replaceChildren(...S.players.map(p=>{const l=el('li','',p.name),b=btn('×',()=>kick(p));b.setAttribute('aria-label','Remove '+p.name);l.append(b);return l}));
-  $('rBack').checked=S.back;$('rFinal').checked=S.final;return}
+  $('rOpen').checked=S.open;$('backRow').hidden=S.open;$('rBack').checked=S.back;$('rFinal').checked=S.final;return}
  $('toBoard').hidden=!S.gifts.length||S.phase!=='draw';
  if(S.phase==='draw'&&!busy){$('call').textContent=S.drawn.length?"Who's next?":'Who goes first?';$('pick').textContent='Pick a name';$('pick').hidden=false}
  // board
  const n=name(S.cur),A=$('acts'),can=S.phase==='final'?canSwap:canSteal,any=S.gifts.some(can);A.replaceChildren();
- if(S.phase==='turn'){$('who').textContent=n+"'s turn";$('hint').textContent=any?'Open a new gift, or choose one below to steal.':'Open a new gift.';A.append(btn('Open a new gift',()=>{$('openF').hidden=false;$('gn').value='';$('gnE').textContent='';$('gn').focus()},'main'))}
+ if(S.phase==='turn'){$('who').textContent=mustOpen()?n+' opens a new gift':n+"'s turn";$('hint').textContent=mustOpen()?name(S.gifts.find(g=>g.id===S.block)?.owner)+' stole “'+S.gifts.find(g=>g.id===S.block)?.name+'”. Pick a wrapped gift and open it.':any?'Open a new gift, or choose one below to steal.':'Open a new gift.';A.append(btn('Open a new gift',showOpen,'main'))}
  else if(S.phase==='final'){$('who').textContent=n+' gets one last swap';$('hint').textContent='Choose a gift below to swap for yours, or keep what you have.';A.append(btn('Keep my gift',()=>{mark();S.phase='done';S.cur=null;render()},'main'))}
  else if(S.phase==='done'){$('who').textContent='That’s a wrap!';$('hint').textContent='Everyone takes home the gift next to their name.'}
  else{$('who').textContent='The gifts so far';$('hint').textContent='Santa is ready to pick the next player.';A.append(btn('Next player',()=>{S.view='stage';calm();render()},'main'))}
  const act=S.phase==='turn'||S.phase==='final';
  $('gifts').replaceChildren(...S.gifts.map((g,i)=>{const ok=act&&can(g),c=el(ok?'button':'div','gift f'+g.steals+(g.id===hitId?' hit':''));c.innerHTML=box(i)+(g.steals>2?LOCK:'')+'<div class="frost"></div>';
-  c.append(el('h3','',g.name),el('p','',name(g.owner)),el('p','st',g.steals>2?'Frozen and locked':S.phase==='turn'&&S.back&&S.block===g.id?"Can't be taken back yet":g.steals===2?'Last steal!':g.steals?'Stolen once':'Not stolen yet'));
+  c.append(el('h3','',g.name),el('p','',name(g.owner)),el('p','st',g.steals>2?'Frozen and locked':S.phase==='turn'&&!S.open&&S.back&&S.block===g.id?"Can't be taken back yet":g.steals===2?'Last steal!':g.steals?'Stolen once':'Not stolen yet'));
   if(ok){c.type='button';c.onclick=()=>steal(g.id);c.setAttribute('aria-label',(S.phase==='final'?'Swap for ':'Steal ')+g.name+' from '+name(g.owner))}return c}));
  hitId=null;
  const E=$('end');E.hidden=S.phase!=='done';if(S.phase==='done'){const top=Math.max(0,...S.gifts.map(g=>g.steals)),th=Math.max(0,...Object.values(S.thefts)),card=(t,x,y)=>{const d=el('div');d.append(el('p','',t),el('h3','',x),el('p','',y));return d};
@@ -218,7 +220,7 @@ setInterval(async()=>{if(!api||!S.room||S.phase!=='lobby')return;const code=S.ro
 $('addF').onsubmit=async e=>{e.preventDefault();const v=$('nm').value;if(api&&S.room&&v.trim()){try{const r=await call(`rooms/${S.room.code}/players`,'POST',{name:v}),j=await r.json();$('nmE').textContent=r.ok?'':j.error;if(r.ok){if(!S.players.some(p=>p.id===j.id))S.players.push({id:j.id,name:j.name,remote:true});$('nm').value='';render()}}catch{$('nmE').textContent="Couldn't add that name. Check the connection and try again."}}else if(addPlayer(v,'nmE'))$('nm').value='';$('nm').focus()};
 $('nm').oninput=()=>$('nmE').textContent='';$('late').oninput=()=>$('lateE').textContent='';
 $('lateF').onsubmit=e=>{e.preventDefault();if(addPlayer($('late').value,'lateE'))$('late').value=''};
-$('rBack').onchange=e=>{S.back=e.target.checked;save()};$('rFinal').onchange=e=>{S.final=e.target.checked;save()};
+$('rOpen').onchange=e=>{S.open=e.target.checked;render()};$('rBack').onchange=e=>{S.back=e.target.checked;save()};$('rFinal').onchange=e=>{S.final=e.target.checked;save()};
 $('start').onclick=()=>{if(S.players.length<2){$('nmE').textContent='Add at least two players to start.';$('nm').focus();return}if(api&&S.room)call('rooms/'+S.room.code+'/close','POST',{}).catch(()=>{});audio();S.phase='draw';S.view='stage';calm();render();scrollTo(0,0)};
 $('pick').onclick=pick;$('toBoard').onclick=()=>{S.view='board';render()};
 $('openF').onsubmit=e=>{e.preventDefault();const v=$('gn').value.trim();if(!v){$('gnE').textContent='Type what the gift is first.';return}if(S.phase!=='turn')return;$('openF').hidden=true;openGift(v)};

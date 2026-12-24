@@ -9,7 +9,7 @@ A white elephant gift exchange game for the TV. Santa pulls each player's name f
 1. Open the link on the TV and keep that tab open.
 2. Guests scan the QR code and type their name. You can also add names yourself.
 3. Press **Start the game**, then **Pick a name**.
-4. Open a new gift, or choose one on the board to steal.
+4. Open a new gift, or choose one on the board to steal. If your gift is stolen, you open a new one.
 
 The game is saved in the TV's browser, so a refresh does not lose it.
 
