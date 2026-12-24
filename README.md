@@ -25,6 +25,10 @@ Before every pick there is a 20 second round. Players aim a crosshair on the TV 
 * Everyone starts with 5 slips in the sack and every point adds one more, so more points always mean a higher chance to be picked.
 * Players who already had their turn can throw for a friend.
 * While someone chooses a gift, the snowball game stops.
+
+## Sound
+
+Every sound is made in the browser by `fx.js` (and a small set in `join.html` for the phones), so there are no sound files to load. Browsers stay silent until the first click on the page.
 * No phone? Click your name on the TV, then click the targets. The round can be skipped, ended early, or turned off in the house rules.
 
 `range.js` holds the targets and is shared by the TV and the phones, `round.js` draws the round, and `app.js` keeps the score and does the weighted pick (`drawOne`).

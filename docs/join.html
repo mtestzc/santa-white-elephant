@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Join the white elephant</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gloock&family=Instrument+Sans:wght@500;600;700&family=Lalezar&family=Playpen+Sans+Arabic:wght@700&family=Vazirmatn:wght@500;600;700&display=swap">
-<script src="lang.js?v=30"></script>
+<script src="lang.js?v=31"></script>
 <style>
 :root{color-scheme:dark;--night:#060c17;--paper:#f6e8cb;--ink:#2b1310;--velvet:#a5121f;--ember:#ffc477;--show:Gloock,Georgia,serif;--hand:Caveat,"Segoe Print",cursive;--ui:"Instrument Sans",system-ui,sans-serif}
 :lang(fa){--show:Lalezar,Tahoma,serif;--hand:Caveat,"Playpen Sans Arabic",Tahoma,cursive;--ui:Vazirmatn,Tahoma,sans-serif}:lang(fa) h1{line-height:1.2!important}:lang(fa) :is(.names button,#words button,#worth div){line-height:1.35}:lang(fa) .names button{font-size:23px}:lang(fa) #words button{font-size:20px}:lang(fa) input{font-size:30px}:lang(fa) input:placeholder-shown{direction:rtl;unicode-bidi:isolate}:lang(fa) #got{font-size:46px;line-height:1.4}:lang(fa) :is(#got,.plus,#words button,#worth div,#pts){font-family:"Playpen Sans Arabic",Caveat,Tahoma,cursive}:lang(fa) .gifts small{font-size:18px;line-height:1.4}
@@ -64,7 +64,7 @@ body.cold .pic{filter:saturate(.45) brightness(.8)}
  <div id="words" hidden></div>
  <div class="toys"><button id="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12v9M12 12 7 7M12 12l5-5M12 12H5M12 12h7M12 12V4M9.500 15.500l-2 2M14.500 15.500l2 2"/></svg>Firework</button><button id="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a5 5 0 0 0-5 5c0 5-2 6-2 7h14c0-1-2-2-2-7a5 5 0 0 0-5-5zM12 4V2.500M10 19.500a2 2 0 0 0 4 0"/></svg>Bell</button><button id="shout" aria-expanded="false" aria-controls="words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Shout</button></div>
  <p id="tip"></p></div></main>
-<script src="peerjs.min.js?v=30"></script><script src="range.js?v=30"></script>
+<script src="peerjs.min.js?v=31"></script><script src="range.js?v=31"></script>
 <script>
 {
 translatePage();handReady();
@@ -79,11 +79,11 @@ const head=(h,p,c='')=>{$('h').textContent=h;$('p').textContent=p||'';document.b
 const waitScreen=()=>{head(T('{0}, you’re in the sack!',me.name),T(byPeer?'Santa will call you. Until then, make some noise on the TV.':'Watch the TV.'));$('yard').hidden=!byPeer};
 function news(d){if(!d||typeof d!=='object')return;
  if(d.h){scored(d.h);return}
- if(d.back){const e=el('div','',T('Ha ha ha! Santa got you back!'));e.id='got';document.body.append(e);buzz([250,80,120]);setTimeout(()=>e.remove(),2300);return}
+ if(d.back){const e=el('div','',T('Ha ha ha! Santa got you back!'));e.id='got';document.body.append(e);buzz([250,80,120]);air(.4,1400,250,1);setTimeout(()=>e.remove(),2300);return}
  if(d.reset){endRd();keep(null);was={};shown='';document.body.className='';$('h').textContent=T("Put your name in Santa's sack");$('p').textContent='';$('f').hidden=false;$('yard').hidden=true;$('pts').hidden=true;$('panel').replaceChildren();$('n').value='';return}
  const s=d.s;if(!s||!me)return;
  if(s.col)$('pad').style.setProperty('--me',s.col);if(s.rd){round(s);was=s;return}endRd();$('pad').dataset.bg=s.bg||'d';$('pad').style.setProperty('--ar',s.bg==='l'?1:s.ar||1.78);
- if(s.turn){if(s.ask)head(T('What did you get?'),T('Unwrap it, then write it here.'),'turn');else if(s.lost)head(T('Your gift was stolen!'),T('{1} took “{0}”. Choose another one.',s.lost[0]||'',s.lost[1]||''),'turn');else if(s.fin)head(T('One last swap!'),T('Trade your “{0}” for another gift, or keep it.',s.gift),'turn');else head(T("It's your turn!"),T(s.take.length?'Open a gift, or steal one.':'Choose a gift to open.'),'turn');if(!was.turn)buzz(s.lost?[500]:[200,90,200,90,400])}
+ if(s.turn){if(s.ask)head(T('What did you get?'),T('Unwrap it, then write it here.'),'turn');else if(s.lost)head(T('Your gift was stolen!'),T('{1} took “{0}”. Choose another one.',s.lost[0]||'',s.lost[1]||''),'turn');else if(s.fin)head(T('One last swap!'),T('Trade your “{0}” for another gift, or keep it.',s.gift),'turn');else head(T("It's your turn!"),T(s.take.length?'Open a gift, or steal one.':'Choose a gift to open.'),'turn');if(!was.turn){buzz(s.lost?[500]:[200,90,200,90,400]);snd[s.lost?'lost':'turn']()}}
  else if(s.ph==='done'&&s.gift)head(T('“{0}” is yours!',s.gift),T('Merry Christmas! Send up some fireworks.'));
  else if(s.gift)head(T('You have “{0}”',s.gift),s.fun===1&&s.cur?T('{0} is choosing now. Guard your gift!',s.cur):T('Guard it. Someone might steal it.'));
  else{waitScreen();if(s.fun===1&&s.cur)$('p').textContent=T('{0} is choosing a gift. The snowballs start again after that.',s.cur);else if(s.pct)$('p').textContent=s.who?T('You have {0} in the sack. That is a {1} chance.',plural(s.slips,'slip'),s.pct):T('A snowball round is about to start. More points, higher chance.')}
@@ -122,7 +122,10 @@ $('f').onsubmit=async e=>{e.preventDefault();const name=$('n').value.trim();if(!
 // ---------- toys ----------
 let ready=0;const may=()=>{const t=Date.now();if(t<ready)return false;ready=t+(line?.open?620:1500);return true},hot=b=>{b.classList.remove('hot');void b.offsetWidth;b.classList.add('hot')};
 $('fire').onclick=()=>{if(may()){hot($('fire'));buzz([30,60,120]);say({fire:1})}};
-let ac;function ding(){try{ac??=new AudioContext();ac.resume();const t=ac.currentTime;for(const[f,v]of[[1568,.12],[4320,.04]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.8)}}catch{}}
+let ac;const out=()=>{try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();return ac}catch{return null}};addEventListener('pointerup',out);
+const beep=(at,f,len,v,type='sine',to)=>{const c=out();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(c.destination);o.start(t);o.stop(t+len+.03)};
+const air=(len,f0,f1,v)=>{const c=out();if(!c)return;const b=c.createBuffer(1,c.sampleRate*len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.value=v;s.connect(f).connect(g).connect(c.destination);s.start(t)};
+const ding=()=>{beep(0,1568,.8,.22);beep(0,4320,.4,.07)},snd={throw:()=>air(.26,500,2600,.7),hit:c=>[0,.07].forEach((t,i)=>beep(t,[784,880,988,1047,1175,1319,1568][Math.min(6,c)]*(i?1.5:1),.28,.2,'triangle')),bad:()=>{beep(0,185,.2,.3,'sawtooth',150);beep(.2,139,.4,.3,'sawtooth',100)},turn:()=>[523,659,784,1047].forEach((f,i)=>beep(i*.12,f,.5,.25,'triangle')),lost:()=>[294,277,262,247].forEach((f,i)=>beep(i*.3,f,i===3?.9:.28,.22,'sawtooth',f*(i===3?.9:1))),go:()=>[392,392,784].forEach((f,i)=>beep(i*.17,f,i===2?.6:.15,.22,'square'))};
 const ringIt=()=>{if($('yard').hidden||!may())return;hot($('bell'));ding();buzz([30,50,30]);say({bell:1})};
 let shaking=false;function listen(){if(shaking)return;shaking=true;let last=null;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(last&&Math.abs(a.x-last[0])+Math.abs(a.y-last[1])+Math.abs(a.z-last[2])>24)ringIt();last=[a.x,a.y,a.z]});$('tip').textContent=T('Now shake your phone to ring the bell.')}
 $('bell').onclick=()=>{ringIt();const M=window.DeviceMotionEvent;if(!shaking&&M)(M.requestPermission?M.requestPermission():Promise.resolve('granted')).then(r=>r==='granted'&&listen()).catch(()=>{})};
@@ -132,13 +135,13 @@ $('shout').onclick=()=>{const o=$('words').hidden;$('words').hidden=!o;$('shout'
 const pad=$('pad'),ring=$('ring'),snow=$('snow');let ax=.5,ay=.44,down=false,loaded=0,queued=null,lastA=0;
 const clamp=v=>Math.max(0,Math.min(1,v)),place=()=>{ring.style.left=ax*100+'%';ring.style.top=ay*100+'%'};
 const aim=e=>{const r=pad.getBoundingClientRect();ax=clamp((e.clientX-r.left)/r.width);ay=clamp((e.clientY-r.top)/r.height);place();const t=performance.now();if(line?.open&&t-lastA>32){lastA=t;try{line.send({a:[+ax.toFixed(3),+ay.toFixed(3)]})}catch{}}};
-function throwIt(){const t=performance.now();if(t<loaded){queued??=setTimeout(()=>{queued=null;throwIt()},loaded-t+5);return}if(rd&&!rd.live)return;const wait=line?.open?460:1250;loaded=t+wait;pad.classList.add('threw');buzz(25);say({ball:1,x:+ax.toFixed(3),y:+ay.toFixed(3),...(rd&&!line?.open?{t:+((performance.now()-rd.t0)/1000).toFixed(2)}:{})});
+function throwIt(){const t=performance.now();if(t<loaded){queued??=setTimeout(()=>{queued=null;throwIt()},loaded-t+5);return}if(rd&&!rd.live)return;const wait=line?.open?460:1250;loaded=t+wait;pad.classList.add('threw');buzz(25);snd.throw();say({ball:1,x:+ax.toFixed(3),y:+ay.toFixed(3),...(rd&&!line?.open?{t:+((performance.now()-rd.t0)/1000).toFixed(2)}:{})});
  const r=pad.getBoundingClientRect();snow.classList.remove('new');const an=snow.animate?.([{transform:'none'},{transform:`translate(${(ax-.5)*r.width}px,${ay*r.height-r.height+21}px) scale(.2)`,opacity:0}],{duration:260,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'});setTimeout(()=>{an?.cancel();void snow.offsetWidth;snow.classList.add('new')},wait-120)}
 pad.onpointerdown=e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch{}down=true;lastA=0;aim(e)};
 pad.onpointermove=e=>{if(down)aim(e)};pad.onpointerup=e=>{if(!down)return;down=false;aim(e);throwIt()};pad.onpointercancel=()=>down=false;
 pad.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){ax=clamp(ax+k[0]*.05);ay=clamp(ay+k[1]*.07);place();if(line?.open)line.send({a:[ax,ay]})}else if(e.key==='Enter'||e.key===' ')throwIt();else return;e.preventDefault()};
 function plus(t,bad){const e=el('div','plus'+(bad?' bad':''),t);e.style.left=Math.max(.32,Math.min(.68,ax))*100+'%';e.style.top=Math.max(.3,ay)*100+'%';pad.append(e);setTimeout(()=>e.remove(),1000)}
-function scored([n,c,k]){pad.classList.toggle('hot',c>=3);if(n>0){plus((x=>k==='santa'?T('Santa! {0}',x):c>=3?T('{0} x2',x):x)(SIGN(n)));buzz(n>=10?[40,40,90]:45)}else if(n<0){plus(SIGN(n),true);buzz([160])}}
+function scored([n,c,k]){pad.classList.toggle('hot',c>=3);if(n>0){plus((x=>k==='santa'?T('Santa! {0}',x):c>=3?T('{0} x2',x):x)(SIGN(n)));buzz(n>=10?[40,40,90]:45);snd.hit(c)}else if(n<0){plus(SIGN(n),true);snd.bad();buzz([160])}}
 // ---------- the snowball round ----------
 let rd=null;
 function round(s){const d=s.rd,t0=performance.now()-d.t*1000,R=Range.ROUNDS[d.i];
@@ -148,7 +151,7 @@ function round(s){const d=s.rd,t0=performance.now()-d.t*1000,R=Range.ROUNDS[d.i]
  pad.style.setProperty('--ar',d.ar);rd.t0=t0;for(const i of d.gone||[])if(rd.T[i])rd.T[i].hit??=1;
  if(d.got>rd.got){const e=$('rdP').parentNode;e.classList.remove('go2');void e.offsetWidth;e.classList.add('go2')}rd.got=d.got;$('rdP').textContent=N(d.got);
  const pal=s.pals?.find(q=>q[0]===s.pal);$('rdK').firstChild.textContent=s.pals?(pal?pal[1]:T('You')):N(s.slips||5);$('rdK').lastChild.textContent=T(s.pals?(pal?'gets your points':'throw for fun'):'slips in the sack')}
-function tick(){if(!rd)return;const t=(performance.now()-rd.t0)/1000,live=t>=0&&t<Range.LEN;if(live&&!rd.live){buzz(200);$('rdS').textContent=T(line?.open?'Look at the TV! Drag here to aim, let go to throw.':'Drag to aim, let go to throw.')}else if(t<0){const n=Math.ceil(-t);$('rdS').textContent=n>3?T(Range.ROUNDS[was.rd?.i??0].s)+' '+T('Every point raises your chance.'):T('Starting in {0}',n)}else if(!live&&rd.live)$('rdS').textContent=T('Time! Santa is counting the slips.');
+function tick(){if(!rd)return;const t=(performance.now()-rd.t0)/1000,live=t>=0&&t<Range.LEN;if(live&&!rd.live){buzz(200);snd.go();$('rdS').textContent=T(line?.open?'Look at the TV! Drag here to aim, let go to throw.':'Drag to aim, let go to throw.')}else if(t<0){const n=Math.ceil(-t);$('rdS').textContent=n>3?T(Range.ROUNDS[was.rd?.i??0].s)+' '+T('Every point raises your chance.'):T('Starting in {0}',n)}else if(!live&&rd.live)$('rdS').textContent=T('Time! Santa is counting the slips.');
  rd.live=live;$('rdT').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,1-t/Range.LEN))})`;
  const c=$('mini'),show=!line?.open;if(show){const D=Math.min(2,devicePixelRatio||1),w=pad.clientWidth,h=pad.clientHeight;if(c.width!==Math.round(w*D)){c.width=Math.round(w*D);c.height=Math.round(h*D)}const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);if(live)for(const T of rd.T)Range.draw(g,T,t,w,h,D)}else if(c.width>1)c.width=1;
  if(t<Range.LEN+9)requestAnimationFrame(tick);else endRd()}
