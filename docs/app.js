@@ -42,12 +42,12 @@ function render(){save();
  $('waves').style.display=S.sound?'':'none';$('mute').style.display=S.sound?'none':'';$('soundB').setAttribute('aria-pressed',S.sound)}
 const slips=new Map();
 function fitSlips(){const b=$('slips'),n=Math.max(6,S.players.length),tall=b.clientHeight||240;b.style.setProperty('--fs',Math.round(Math.max(18,Math.min(26+innerWidth*.012,Math.sqrt(b.clientWidth*Math.max(200,innerWidth<=860?320:tall)/(n*13.5)))))+'px')}
-function lobby(){const n=S.players.length;st.remove('dig','show');
+function lobby(){const n=S.players.length;st.remove('dig','show');Santa.rest();
  text('cnt',n?plural(n,'name')+' in the sack':'The sack is empty');
  fitSlips();
  for(const[id,l]of slips)if(!S.players.some(p=>p.id===id)){l.remove();slips.delete(id)}
  S.players.forEach((p,i)=>{if(slips.has(p.id))return;const l=el('li'),b=el('button','',p.name),r=((i*47)%9-4)*.9;b.type='button';b.dir='auto';b.style.setProperty('--r',r+'deg');b.setAttribute('aria-label','Remove '+p.name);b.onclick=()=>kick(p);l.append(b);$('slips').append(l);slips.set(p.id,l);
-  if(ready&&!FX.still()){const y=-l.getBoundingClientRect().bottom-40;l.animate([{transform:`translate(${rand(160)-80}px,${y}px) rotate(${rand(120)-60}deg)`,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate(${rand(30)-15}px,${y*.45}px) rotate(${rand(60)-30}deg)`,offset:.45,easing:'cubic-bezier(.3,0,.8,.5)'},{transform:'translateY(6px) scale(1.06,.9)',offset:.82},{transform:'none'}],{duration:850});setTimeout(()=>{play($('world'),'thud',460);FX.paper();const[x,y]=mid(l);FX.powder(x,y,14)},690)}})}
+  if(ready&&!FX.still()){const y=-l.getBoundingClientRect().bottom-40;l.animate([{transform:`translate(${rand(160)-80}px,${y}px) rotate(${rand(120)-60}deg)`,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate(${rand(30)-15}px,${y*.45}px) rotate(${rand(60)-30}deg)`,offset:.45,easing:'cubic-bezier(.3,0,.8,.5)'},{transform:'translateY(6px) scale(1.06,.9)',offset:.82},{transform:'none'}],{duration:850});setTimeout(()=>{const[x,y]=mid(l);if(Santa.ok)Santa.thud(x,y);else play($('world'),'thud',460);FX.paper();FX.powder(x,y,14)},690)}})}
 const st=$('world').classList;
 function big(t,small){const c=$('call');c.className=(t+(small||'')).length>26||t.length>12?'long':'';c.replaceChildren();c.setAttribute('aria-label',t+(small?' '+small:''));
  if(/^[\u0000-\u024f’]+$/.test(t))[...t].forEach((ch,i)=>{const s=el('i','',ch);s.style.setProperty('--i',i);c.append(s)});else c.append(t);
@@ -57,15 +57,17 @@ function ink(t){const e=$('ink');e.textContent=t;const n=Math.max(...t.split('\n
 function stage(changed){if(busy)return;const w=waiting().length;$('awards').replaceChildren();
  if(S.phase==='done'){finale(changed);return}
  if(S.phase==='turn'){S.view='board';render();return}
- st.remove('dig','show');say(S.drawn.length?"Who's next?":'Who goes first?');text('left',plural(w,'name')+' in the sack');$('left').hidden=false;$('pick').hidden=false;text('pick','Pick a name');$('pick').onclick=pick;if(changed)$('pick').focus({preventScroll:true})}
+ st.remove('dig','show');Santa.rest();say(S.drawn.length?"Who's next?":'Who goes first?');text('left',plural(w,'name')+' in the sack');$('left').hidden=false;$('pick').hidden=false;text('pick','Pick a name');$('pick').onclick=pick;if(changed)$('pick').focus({preventScroll:true})}
 async function pick(){if(busy||S.phase!=='draw')return;const w=waiting();if(!w.length)return;const p=w[rand(w.length)];
  busy=true;$('pick').hidden=true;$('left').hidden=true;$('undo').hidden=true;say('Digging through the sack');ink(p.name);
- st.add('dig');FX.rustle();FX.drum();await sleep(2500);FX.gust();await sleep(340);st.remove('dig');st.add('show');await sleep(820);
+ FX.rustle();FX.drum();
+ if(Santa.ok){Santa.dig();for(const t of[620,1050,1480,1900])setTimeout(()=>{if(busy)FX.slips(...Santa.where(1390,640),2)},t);await sleep(2450);const up=Santa.pull(p.name);setTimeout(()=>{FX.whoosh();const[x,y]=Santa.where(1390,640);FX.powder(x,y,24);FX.slips(x,y,5)},(Santa.LEAD+.3)*1000);await up}
+ else{st.add('dig');await sleep(2500);FX.gust();await sleep(340);st.remove('dig');st.add('show');await sleep(820)}
  mark();S.drawn.push(p.id);S.cur=p.id;S.block=null;S.phase='turn';save();
  FX.reveal();const c=$('santa').getBoundingClientRect();FX.confetti(c.left+c.width*.637,c.top+c.height*.2,110);
  big(p.name,S.drawn.length===1?'You go first!':"You're up!");tell(p.id,{turn:1});await sleep(500);
  busy=false;$('undo').hidden=false;$('pick').hidden=false;text('pick','Go to the gifts');$('pick').onclick=()=>{S.view='board';render()};$('pick').focus({preventScroll:true})}
-function finale(changed){ink('Merry\nChristmas!');st.remove('dig');st.add('show');$('left').hidden=true;big('That’s a wrap!');
+function finale(changed){const wish='Merry\nChristmas!';if(Santa.ok){if(changed){Santa.rest();setTimeout(()=>{if(shown==='finale')Santa.pull(wish)},500)}}else{ink(wish);st.remove('dig');st.add('show')}$('left').hidden=true;big('That’s a wrap!');
  const top=Math.max(0,...S.gifts.map(g=>g.steals)),th=Math.max(0,...Object.values(S.thefts)),A=(i,t,x)=>{const d=el('div','',t),b=el('b','',x);b.dir='auto';d.append(b);d.style.setProperty('--i',i);return d};
  if(top)$('awards').append(A(0,'Most wanted gift',S.gifts.filter(g=>g.steals===top).map(g=>g.name).join(', ')));const kings=Object.keys(S.thefts).filter(k=>S.thefts[k]===th);if(th&&kings.length<3)$('awards').append(A(1,'Biggest thief, '+plural(th,'steal'),kings.map(name).join(' and ')));
  $('pick').hidden=false;text('pick','See who got what');$('pick').onclick=()=>{S.view='board';render()};
@@ -181,4 +183,5 @@ L('santa',[[14.4,1.8],[13.3,5.7],[20.3,9.4],[18.3,12.8],[14.2,27.5],[10.8,27.8],
 L('night',[[14.3,2.1],[37.4,4.1],[28.9,8.2],[18.2,13],[23.2,14.5],[10.6,27.8],[19.6,33.3],[23.5,36.1],[27.7,37.5],[46.6,38],[17.7,39.8],[45.4,45.9],[52.5,49],[20.8,59.6],[52.8,59.5],[45.3,62.1],[5.8,65.9],[60.1,74.8],[46.6,86.6],[54.1,90.2]]);
 if(matchMedia('(hover:hover)').matches&&!FX.still()){let tx=0,ty=0,x=0,y=0,run=false;const step=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;$('world').style.setProperty('--px',x.toFixed(3));$('world').style.setProperty('--py',y.toFixed(3));run=Math.abs(tx-x)+Math.abs(ty-y)>.004;if(run)requestAnimationFrame(step)};addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;if(!run){run=true;requestAnimationFrame(step)}})}
 var ready=false;FX.sound=S.sound;if(['turn','final'].includes(S.phase))S.view='board';render();ready=true;openRoom();
+Santa.ready.then(ok=>{if(!ok)return;st.remove('dig','show');if(shown==='finale')Santa.pull('Merry\nChristmas!')});
 }

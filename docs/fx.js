@@ -31,6 +31,7 @@ function powder(x,y,n=40){if(still())return;for(let i=0;i<n;i++){const a=R()*6.3
 const PARTY=['#c51f2e','#ffc477','#f6e8cb','#1f6a4c','#fff'];
 function confetti(x,y,n=90,power=1){if(still())return;for(let i=0;i<n;i++){const a=-Math.PI/2+(R()-.5)*2.5,v=(300+R()*900)*power;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:520,drag:1.4,t:0,life:2.6+R()*2,c:PARTY[i%5],w:6+R()*8,h:9+R()*11,a:R()*6,s:(R()-.5)*13,sway:1})}}
 function sparks(x,y,n=60){if(still())return;for(let i=0;i<n;i++){const a=R()*6.3,v=60+R()*560;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,g:160,drag:2.2,t:0,life:.7+R()*1.1,c:R()<.6?'#ffd48c':'#fff4d6',round:1,w:1+R()*3,a:0,s:0})}}
+function slips(x,y,n=3){if(still())return;for(let i=0;i<n;i++){const a=-Math.PI/2+(R()-.5)*1.5,v=420+R()*420;bits.push({x:x+(R()-.5)*70,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:560,drag:1.1,t:0,life:2.2+R(),c:R()<.6?'#f6e8cb':'#e6d2a6',w:26+R()*20,h:14+R()*8,a:R()*6,s:(R()-.5)*9,sway:1})}}
 function splat(x,y,r,who){const b=[{x:0,y:0,r,v:.5}];for(let i=0;i<13;i++){const a=i/13*6.3+R()*.4,q=r*(.7+R()*.75);b.push({x:Math.cos(a)*q,y:Math.sin(a)*q,r:r*(.14+R()*.36),v:.3+R()*1.7})}splats.push({x,y,b,who,t:0,life:3.4});if(splats.length>14)splats.shift()}
 function ball(o){if(still()){o.done?.();return}balls.push({t:0,d:.5,x0:W*(.2+R()*.6),y0:H+80,r0:Math.min(W,H)*.13,r1:Math.min(W,H)*.035,...o});whoosh()}
 // ---- sound, all made here, no files ----
@@ -39,7 +40,7 @@ function noise(at,len,f0,f1,vol,type='bandpass',q=1){const a=au();if(!a)return;c
 function tone(at,freq,len,vol,type='sine',to){const a=au();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+at;o.type=type;o.frequency.setValueAtTime(freq,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(a.destination);o.start(t);o.stop(t+len+.05)}
 const bell=(at,f,v=.1)=>{tone(at,f,1.3,v);tone(at,f*2.76,.7,v*.4);tone(at,f*5.4,.3,v*.2)};
 const thump=()=>{tone(0,170,.18,.4,'sine',50);noise(0,.16,1500,300,.6,'lowpass')},whoosh=()=>noise(0,.42,400,2600,.28,'bandpass',.8);
-return{still,confetti,powder,sparks,ball,splat,gust:()=>{gust=1;noise(0,1.1,300,1500,.35,'bandpass',.6)},
+return{still,confetti,powder,slips,sparks,ball,splat,gust:()=>{gust=1;noise(0,1.1,300,1500,.35,'bandpass',.6)},
  thump,whoosh,wake:au,set sound(v){on=v;if(!v)ac?.suspend()},
  rustle(){for(let i=0;i<10;i++)noise(i*.24+R()*.06,.2,600+R()*900,900,.24)},
  drum(){for(let i=0;i<52;i++)noise(i*.052,.07,190,120,.12+i*.007,'lowpass')},

@@ -8,7 +8,7 @@
 </head><body data-view="lobby">
 <div id="world" aria-hidden="true">
   <div id="night" class="cover"></div>
-  <div id="santa" class="cover"><div class="shot" id="s1"></div><div class="shot" id="wig"></div><div class="shot" id="s2"></div><div id="ink"></div></div>
+  <div id="santa" class="cover"><div class="shot" id="s1"></div><div class="shot" id="wig"></div><div class="shot" id="s2"></div><div id="ink"></div><canvas id="puppet"></canvas></div>
   <div id="veil"></div>
 </div>
 
@@ -55,5 +55,5 @@
   <button class="btn" data-close>Done</button></dialog>
 <dialog id="lateD" aria-labelledby="lh"><h2 id="lh">Someone arrived late?</h2><form id="lateF"><label for="late">Their name goes in the sack, and one more gift goes on the shelf.</label><input type="text" id="late" maxlength="24" autocomplete="off" aria-describedby="lateE" dir="auto"><p class="err" id="lateE" aria-live="polite"></p><button class="btn">Add player</button><button type="button" class="quiet" data-close>Cancel</button></form></dialog>
 
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="fx.js"></script><script src="app.js"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="fx.js"></script><script src="rig.js"></script><script src="santa.js"></script><script src="app.js"></script>
 </body></html>

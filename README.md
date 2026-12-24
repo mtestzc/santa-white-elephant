@@ -33,6 +33,7 @@ GitHub Pages only hosts files, so names travel from the phone to the TV through 
 * `docs/index.html`, `docs/style.css`: the screens and how they look
 * `docs/app.js`: the game
 * `docs/fx.js`: snow, snowballs, confetti and sound
+* `docs/santa.js`, `docs/rig.js`: the living Santa. His photos are cut into parts and moved by joints with WebGL, so he digs, lifts his arm and pulls out the card
 * `docs/join.html`: the phone page
 * `src/worker.js`: the optional Cloudflare server
 
