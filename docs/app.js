@@ -150,7 +150,7 @@ function openPeer(){if(peer||!window.Peer||!/(^|\.)github\.io$|^localhost$/.test
  me.on('disconnected',()=>setTimeout(()=>{if(peer===me&&!me.destroyed)try{me.reconnect()}catch{}},2000));
  me.on('error',e=>{if(peer!==me||me.open||e.type==='peer-unavailable')return;peer=null;me.destroy();if(e.type==='unavailable-id'&&++tries>6){S.code=null;tries=0}setTimeout(openPeer,3500)});
  me.on('connection',c=>{setTimeout(()=>c.close(),7000);const md=c.metadata||{},from=c.peer,no=x=>send(from,{error:x});
-  if(md.ball){const t=Date.now(),p=S.players.find(x=>phones.get(x.id)===from);if(!p||!S.balls||t-(lastBall.get(from)||0)<1500)return;lastBall.set(from,t);FX.ball({x1:innerWidth*(.1+.8*Math.random()),y1:innerHeight*(.14+.6*Math.random()),stick:true,who:p.name});return}
+  if(md.ball){const t=Date.now(),p=S.players.find(x=>phones.get(x.id)===from);if(!p||!S.balls||t-(lastBall.get(from)||0)<1500)return;lastBall.set(from,t);FX.ball({x1:innerWidth*(S.phase==='lobby'&&innerWidth>860?.06+.38*Math.random():.1+.8*Math.random()),y1:innerHeight*(.14+.6*Math.random()),stick:true,who:p.name});return}
   if(md.hi){const p=S.players.find(x=>x.id===md.hi);if(p){link(p,from);send(from,status(p.id))}else send(from,{reset:1});return}
   const n=typeof md.name==='string'?md.name.trim().replace(/\s+/g,' '):'';if(!n||n.length>24)return no('Use a name with 1 to 24 letters.');
   const old=S.players.find(x=>phones.get(x.id)===from);if(old)return send(from,{name:old.name,id:old.id});
