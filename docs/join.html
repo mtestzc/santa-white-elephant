@@ -1,38 +1,61 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Join the white elephant</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gloock&family=Instrument+Sans:wght@500;600&display=swap">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#4d0914;color:#fdf1dc;font:18px/1.5 Figtree,system-ui,sans-serif}
-.pic{height:44vh;background:#070e18 url(santa1.jpg) 32% 20%/cover}
-main{padding:26px 22px;max-width:480px;margin:auto}
-h1{font:400 34px/1.1 "Young Serif",Georgia,serif;margin:0 0 18px;overflow-wrap:anywhere}
-input,button{display:block;width:100%;height:56px;border:0;border-radius:8px;font:700 20px Figtree,system-ui,sans-serif;padding:0 16px}
-input{background:#fdf1dc;color:#2c0a0f;font-weight:400;margin:6px 0 12px}button{background:#d9ab6c;color:#2c1503}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}#e{color:#ffc3b5;min-height:1.5em}
-</style></head><body><div class="pic" role="img" aria-label="Santa reaching into his sack"></div>
-<main><h1 id="h" aria-live="polite">Put your name in Santa's bag</h1>
-<form id="f"><label for="n">Your name</label><input id="n" maxlength="24" autocomplete="given-name" aria-describedby="e"><button id="b">Join</button><p id="e" aria-live="polite"></p></form></main>
+:root{color-scheme:dark;--paper:#f6e8cb;--ink:#2b1310;--velvet:#a5121f}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#060c17;color:var(--paper);font:500 19px/1.4 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column}
+.pic{position:absolute;inset:0 0 auto;height:56vh;background:linear-gradient(transparent 50%,#060c17),url(santa1.jpg) 38% 0/auto 100%;transition:filter .5s}
+main{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:44vh 22px max(26px,env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto}
+h1{font:400 clamp(42px,12.5vw,66px)/.98 Gloock,Georgia,serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}p{margin:0}
+form{display:flex;flex-direction:column;gap:12px}
+input{height:70px;border:0;border-radius:4px;background:linear-gradient(176deg,#fdf3dc,#ecd9b2);color:var(--ink);font:700 38px Caveat,cursive;text-align:center;width:100%}input::placeholder{color:#8b6a55}
+button{min-height:66px;border:0;border-radius:14px;background:var(--velvet);color:#fff3dc;font:600 21px "Instrument Sans",system-ui,sans-serif;width:100%;box-shadow:inset 0 1px 0 rgba(255,200,180,.35);touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.7}
+:focus-visible{outline:3px solid #ffc477;outline-offset:3px}#e{color:#ffb9a6;min-height:1.4em}
+#slip{position:fixed;left:50%;top:44%;padding:12px 26px;border-radius:3px;background:linear-gradient(174deg,#fdf3dc,#ecd9b2);color:var(--ink);font:700 44px/1 Caveat,cursive;animation:drop 1.5s cubic-bezier(.5,-.3,.7,1) forwards;box-shadow:0 14px 40px rgba(0,0,0,.6);max-width:90vw}
+@keyframes drop{0%{transform:translate(-50%,0) scale(.6);opacity:0}25%{transform:translate(-50%,-40%) rotate(-4deg) scale(1.15);opacity:1}100%{transform:translate(-10%,-130%) rotate(24deg) scale(.12);opacity:0}}
+#ball{background:radial-gradient(circle at 34% 26%,#fff,#e4eef8 55%,#a9c0d6);color:#173349;border-radius:50%;width:190px;height:190px;align-self:center;margin-top:8px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 60px rgba(190,220,255,.18);font-size:22px;line-height:1.2;padding:20px}
+#ball.go{animation:go .6s cubic-bezier(.4,0,1,.6)}@keyframes go{to{transform:translateY(-90vh) scale(.15)}}
+body.turn{background:#8d0e1a;transition:background .5s}body.turn .pic{background-image:linear-gradient(transparent 50%,#8d0e1a),url(santa2.jpg);background-position:0 0,52% 0}
+body.cold .pic{filter:hue-rotate(-10deg) saturate(.5) brightness(.85)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#slip{display:none}}
+</style></head><body><div class="pic" role="img" aria-label="Santa with his sack"></div>
+<main><h1 id="h" aria-live="assertive">Put your name in Santa's sack</h1><p id="p"></p>
+<form id="f"><input id="n" maxlength="24" autocomplete="given-name" placeholder="Your name" aria-label="Your name" aria-describedby="e" dir="auto"><button id="b">Drop it in</button><p id="e" aria-live="polite"></p></form>
+<button id="ball" hidden>Throw a snowball</button></main>
 <script src="peerjs.min.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),code=location.hash.slice(1).toUpperCase(),K='santa-joined-'+code;
-const done=n=>{$('h').textContent=n+', you’re in the bag! Watch the TV.';$('f').hidden=true};
-let was=null;try{was=localStorage.getItem(K)}catch{}
-if(!/^[A-Z2-9]{5}([A-Z2-9]{3})?$/.test(code)){$('h').textContent='Scan the QR code on the TV to join';$('f').hidden=true}else if(was)done(was);
+const $=i=>document.getElementById(i),code=location.hash.slice(1).toUpperCase(),K='santa-slip-'+code,byPeer=code.length===8;
+let me=null;try{me=JSON.parse(localStorage.getItem(K))}catch{}
+const keep=v=>{me=v;try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch{}};
+const show=(h,p,c='')=>{$('h').textContent=h;$('p').textContent=p||'';document.body.className=c;$('f').hidden=true;$('ball').hidden=!byPeer};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+// messages from the TV
+function news(d){if(!d||typeof d!=='object')return;
+ if(d.reset){keep(null);document.body.className='';$('h').textContent="Put your name in Santa's sack";$('p').textContent='';$('f').hidden=false;$('ball').hidden=true;$('n').value=''}
+ else if(d.turn){show("It's your turn!",'Go open a gift, or steal one.','turn');buzz([200,90,200,90,400])}
+ else if(d.stolen){show('Your gift was stolen!',`${d.by} took “${d.stolen}”. Go choose another one.`,'cold');buzz([500])}
+ else if(d.have)show('You have “'+d.have+'”','Guard it. Someone might steal it.');
+ else if(d.home)show('“'+d.home+'” is yours!','Take it home, and merry Christmas!');
+ else if(d.wait)show(me.name+', you’re in the sack!','Watch the TV. Your phone will tell you when it is your turn.')}
 const viaServer=async name=>(await fetch('api/rooms/'+code+'/players',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name})})).json();
-let peer=null,answer=null;
-const viaPeer=name=>new Promise((ok,bad)=>{let t=setTimeout(()=>fail(),15000);
- const fail=()=>{clearTimeout(t);answer=null;peer?.destroy();peer=null;bad(Error('no connection'))},send=()=>peer.connect('santa-elephant-'+code,{metadata:{name}});
- answer=d=>{clearTimeout(t);answer=null;ok(d||{})};
- if(peer?.open)return send();
- peer?.destroy();const me=peer=new Peer(window.SANTA_PEER||{});
- me.on('open',()=>{if(answer)send()});me.on('connection',c=>answer?.(c.metadata));
- me.on('error',e=>{if(peer===me&&answer&&e.type!=='webrtc')fail()})});
+let peer=null,answer=null;const host='santa-elephant-'+code,ask=md=>{const c=peer.connect(host,{metadata:md});setTimeout(()=>c?.close(),7000)};
+const online=()=>new Promise((ok,bad)=>{if(peer?.open)return ok();peer?.destroy();const q=peer=new Peer(window.SANTA_PEER||{}),t=setTimeout(()=>bad(Error('slow')),12000);
+ q.on('open',()=>{clearTimeout(t);ok()});q.on('connection',c=>{const d=c.metadata;setTimeout(()=>c.close(),7000);if(d&&(d.error||(d.name&&d.id)))answer?.(d);else news(d)});
+ q.on('error',e=>{if(e.type==='webrtc')return;if(e.type==='peer-unavailable'&&answer)answer({error:'The TV isn’t answering. Check that the game is open on it, then try again.'});if(!q.open){clearTimeout(t);bad(e)}});
+ q.on('disconnected',()=>setTimeout(()=>{if(peer===q&&!q.destroyed)try{q.reconnect()}catch{}},1500))});
+const viaPeer=async name=>{await online();return new Promise((ok,bad)=>{const t=setTimeout(()=>{answer=null;bad(Error('slow'))},14000);answer=d=>{clearTimeout(t);answer=null;ok(d)};ask({name})})};
+const hello=async()=>{if(!byPeer||!me?.id)return;try{await online();ask({hi:me.id})}catch{}};
+if(!/^[A-Z2-9]{5}([A-Z2-9]{3})?$/.test(code)){$('h').textContent='Scan the QR code on the TV to join';$('f').hidden=true}
+else if(me?.name){news({wait:1});if(!byPeer)$('p').textContent='Watch the TV.';hello()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)hello()});
 $('n').oninput=()=>$('e').textContent='';
 $('f').onsubmit=async e=>{e.preventDefault();const name=$('n').value.trim();if(!name){$('e').textContent='Type your name first.';return}
-$('b').disabled=true;$('b').textContent='Joining';try{const j=await(code.length===8?viaPeer(name):viaServer(name));
-if(j.name){try{localStorage.setItem(K,j.name)}catch{}done(String(j.name))}else $('e').textContent=String(j.error)}catch{$('e').textContent="Couldn't connect to the TV. Try again, or ask the host to add you."}$('b').textContent='Join';$('b').disabled=false};
+ $('b').disabled=true;$('b').textContent='Dropping it in';
+ try{const j=await(byPeer?viaPeer(name):viaServer(name));if(j.name){keep({name:String(j.name),id:j.id});const s=document.createElement('div');s.id='slip';s.textContent=me.name;document.body.append(s);setTimeout(()=>s.remove(),1500);buzz(60);$('n').blur();news({wait:1});if(!byPeer)$('p').textContent='Watch the TV.'}else $('e').textContent=String(j.error)}
+ catch{$('e').textContent="Couldn't reach the TV. Try again, or ask the host to add you."}
+ $('b').disabled=false;$('b').textContent='Drop it in'};
+let last=0;$('ball').onclick=async()=>{if(Date.now()-last<1700)return;last=Date.now();$('ball').classList.add('go');buzz(40);setTimeout(()=>$('ball').classList.remove('go'),1100);try{await online();ask({ball:1})}catch{}};
 }
 </script></body></html>

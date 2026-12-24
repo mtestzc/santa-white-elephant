@@ -7,11 +7,14 @@ A white elephant gift exchange game for the TV. Santa pulls each player's name f
 ## How to play
 
 1. Open the link on the TV and keep that tab open.
-2. Guests scan the QR code and type their name. You can also add names yourself.
-3. Press **Start the game**, then **Pick a name**.
-4. Open a new gift, or choose one on the board to steal. If your gift is stolen, you open a new one.
+2. Guests scan the QR code and drop their name in Santa's sack. You can also write names on the TV.
+3. Press **Start the game**, then **Pick a name**. Santa pulls out the next player.
+4. That player opens a wrapped gift or steals an open one. If your gift is stolen, you open a new one.
+5. Each steal freezes the gift a little more. After three it is locked in ice.
 
-The game is saved in the TV's browser, so a refresh does not lose it.
+Phones tell players when it is their turn or when their gift was stolen, and they can throw snowballs at the TV.
+
+**Undo** takes back the last move. **Reset** starts a new game with the same players, or clears everything. The game is saved in the TV's browser, so a refresh does not lose it.
 
 ## How phones join
 
@@ -27,9 +30,11 @@ GitHub Pages only hosts files, so names travel from the phone to the TV through 
 
 ## Files
 
-* `docs/index.html`: the game
+* `docs/index.html`, `docs/style.css`: the screens and how they look
+* `docs/app.js`: the game
+* `docs/fx.js`: snow, snowballs, confetti and sound
 * `docs/join.html`: the phone page
 * `src/worker.js`: the optional Cloudflare server
 
-The Santa photos were generated with AI.
+The photos were generated with AI in Canva. The ice was made with code from the gift photos.
 QR codes use [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) and phone connections use [PeerJS](https://github.com/peers/peerjs) (MIT).
