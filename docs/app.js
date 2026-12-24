@@ -60,7 +60,7 @@ function lobby(){const n=S.players.length;ranks();st.remove('dig','show');Santa.
   if(ready&&!FX.still()){const y=-l.getBoundingClientRect().bottom-40;l.animate([{transform:`translate(${rand(160)-80}px,${y}px) rotate(${rand(120)-60}deg)`,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate(${rand(30)-15}px,${y*.45}px) rotate(${rand(60)-30}deg)`,offset:.45,easing:'cubic-bezier(.3,0,.8,.5)'},{transform:'translateY(6px) scale(1.06,.9)',offset:.82},{transform:'none'}],{duration:850});setTimeout(()=>{const[x,y]=mid(l);if(Santa.ok)Santa.thud(x,y);else play($('world'),'thud',460);FX.paper();FX.sleigh(2);FX.powder(x,y,14)},690)}})}
 const st=$('world').classList;
 function big(t,small){const c=$('call');c.className=(t+(small||'')).length>26||t.length>12?'long':'';c.replaceChildren();c.setAttribute('aria-label',t+(small?' '+small:''));
- if(/^[\u0000-\u024f’]+$/.test(t))[...t].forEach((ch,i)=>{const s=el('i','',ch);s.style.setProperty('--i',i);c.append(s)});else c.append(t);
+ if(/^[\u0000-\u024f’]+$/.test(t)){const w=el('span','word');w.dir='ltr';[...t].forEach((ch,i)=>{const s=el('i','',ch);s.style.setProperty('--i',i);w.append(s)});c.append(w)}else c.append(el('i','',t));
  if(small)c.append(el('small','',small))}
 const say=t=>{const c=$('call');c.className=t.length>12?'long':'';c.removeAttribute('aria-label');c.textContent=t};
 function ink(t){const e=$('ink');e.textContent=t;const n=Math.max(...t.split('\n').map(x=>x.length),4);e.style.whiteSpace='pre';e.style.fontSize=Math.min(6.4,33/n)+'cqw'}

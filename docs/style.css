@@ -214,5 +214,7 @@ dialog input[type=text]{width:100%;height:56px;margin-top:6px;padding:0 14px;bor
 :lang(fa) :is(.pop,.say,#rL b){font-family:"Playpen Sans Arabic","Caveat",Tahoma,cursive}
 #crowd,#last,#rL b,.pop{unicode-bidi:plaintext}
 #poll span{min-width:5.6em}
+/* letters that pop in one by one stay in reading order, whatever direction the page runs */
+.word{display:inline-block;max-width:100%}:lang(fa) .word{text-align:right}#call i{--i:0;max-width:100%;white-space:pre-wrap}
 :lang(fa) input:placeholder-shown{direction:rtl;unicode-bidi:isolate}
 :lang(fa) #drawSide{text-shadow:0 2px 14px #000,0 0 5px rgba(0,0,0,.8)}:lang(fa) #drawSide .btn{text-shadow:none}
