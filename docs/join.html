@@ -6,7 +6,7 @@
 :root{color-scheme:dark;--night:#060c17;--paper:#f6e8cb;--ink:#2b1310;--velvet:#a5121f;--ember:#ffc477;--hand:Caveat,"Segoe Print",cursive;--ui:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--night);color:var(--paper);font:500 18px/1.38 var(--ui);overflow-x:hidden;transition:background .5s;-webkit-user-select:none;user-select:none}
-.pic{position:absolute;inset:0 0 auto;height:56vh;background:linear-gradient(transparent 46%,var(--night) 98%),url(santa1.jpg) 38% 0/auto 100%;transition:filter .5s,height .5s}
+.pic{position:absolute;inset:0 0 auto;height:56vh;background:linear-gradient(transparent 46%,var(--night) 98%),url(santa1.jpg) 38% 8%/cover no-repeat;transition:filter .5s,height .5s}
 main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:42vh 20px max(20px,env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto}
 h1{font:400 clamp(40px,12.2vw,64px)/.98 Gloock,Georgia,serif;margin:0;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(0,0,0,.6)}p{margin:0}
 form{display:flex;flex-direction:column;gap:12px}
@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .toys button.hot{animation:hot .5s}@keyframes hot{30%{transform:scale(1.12) rotate(-4deg);background:rgba(255,196,119,.45)}}.toys [aria-expanded=true]{background:var(--paper);color:var(--ink)}.toys [aria-expanded=true] svg{stroke:var(--velvet)}
 #words{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#words button{min-height:50px;border-radius:4px;background:linear-gradient(174deg,#fdf3dc,#ecd9b2);color:var(--ink);font:700 23px/1 var(--hand)}
 #tip{font-size:16px;text-align:center;color:#d9cdb4}
-body.turn main{justify-content:flex-start;padding-top:27vh}body.turn{background:#8d0e1a}body.turn .pic{background-image:linear-gradient(transparent 46%,#8d0e1a 98%),url(santa2.jpg);background-position:0 0,52% 0}
+body.turn main{justify-content:flex-start;padding-top:27vh}body.turn{background:#8d0e1a}body.turn .pic{background-image:linear-gradient(transparent 46%,#8d0e1a 98%),url(santa2.jpg);background-position:0 0,52% 8%}
 body.cold .pic{filter:saturate(.45) brightness(.8)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#slip{display:none}}
 </style></head><body><div class="pic" role="img" aria-label="Santa with his sack"></div>
