@@ -40,7 +40,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 
 /* ---------- controls that stay put ---------- */
-#bar{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(6,12,23,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#bar{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));inset-inline-end:max(18px,env(safe-area-inset-right));display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(6,12,23,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #bar button{display:flex;align-items:center;gap:8px;height:max(44px,2.7vw);min-width:44px;justify-content:center;padding:0 max(12px,.85vw);border:0;border-radius:10px;background:none;font:600 max(15px,1vw) var(--ui)}
 #bar button:hover{background:rgba(246,232,203,.16)}#bar svg{width:max(20px,1.3vw);height:max(20px,1.3vw);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -59,7 +59,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .slipform .btn{padding:0 max(20px,1.3vw)}
 #slips{list-style:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.35em .5em;font:700 var(--fs,32px)/1 var(--hand);padding:8px 0}
 #slips button{position:relative;display:block;padding:.34em .62em .4em;border:0;border-radius:3px;background:linear-gradient(174deg,#fdf3dc,#ecd9b2);color:var(--ink);transform:rotate(var(--r));box-shadow:0 .25em .7em rgba(0,0,0,.5);overflow-wrap:anywhere}
-#slips button::after{content:"Remove";position:absolute;inset:0;display:grid;place-items:center;border-radius:3px;background:var(--velvet);color:#fff3dc;font:600 14px var(--ui);opacity:0}
+#slips button::after{content:attr(data-x);position:absolute;inset:0;display:grid;place-items:center;border-radius:3px;background:var(--velvet);color:#fff3dc;font:600 14px var(--ui);opacity:0}
 #slips button:hover::after,#slips button:focus-visible::after{opacity:1}
 #go{display:flex;align-items:center;justify-content:space-between;gap:20px}#cnt{font-size:clamp(17px,1.4vw,22px)}#start{min-height:max(66px,4.2vw);padding:0 max(38px,2.6vw);font-size:max(22px,1.5vw)}
 
@@ -70,7 +70,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 #call.long{font-size:clamp(40px,min(6vw,12vh),120px)}
 #call i{display:inline-block;font-style:normal;white-space:pre;animation:pop .6s calc(var(--i)*45ms) cubic-bezier(.2,1.7,.4,1) both}
 @keyframes pop{from{transform:translateY(.5em) rotate(8deg) scale(.4);opacity:0}}
-#drawSide{display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right;font-size:max(19px,1.4vw)}#pick{min-height:max(76px,4.8vw);padding:0 max(44px,2.8vw);font-size:max(25px,1.7vw)}
+#drawSide{display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:end;font-size:max(19px,1.4vw)}#pick{min-height:max(76px,4.8vw);padding:0 max(44px,2.8vw);font-size:max(25px,1.7vw)}
 #awards{display:flex;flex-direction:column;gap:12px;font-size:max(19px,1.35vw);line-height:1.3;max-width:min(38vw,620px)}#awards b{display:block;font:400 max(30px,2.2vw)/1.1 var(--show)}#awards div{animation:pop .7s calc(1.2s + var(--i)*.6s) cubic-bezier(.2,1.5,.4,1) both}
 
 /* ---------- the shelves ---------- */
@@ -107,7 +107,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .tag>div::before{content:"";position:absolute;left:50%;top:calc(var(--cw)*.014);width:calc(var(--cw)*.032);aspect-ratio:1;margin-left:calc(var(--cw)*-.016);border-radius:50%;background:#3a2417}
 .tag h3{font:700 clamp(12px,calc(var(--cw)*.072),23px)/1.12 var(--ui);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .own{font:700 clamp(18px,calc(var(--cw)*.115),38px)/1 var(--hand);overflow-wrap:anywhere}
-.own s{font-size:.66em;opacity:.62;margin-right:.3em;text-decoration-thickness:2px;text-decoration-color:var(--velvet)}
+.own s{font-size:.66em;opacity:.62;margin-inline-end:.3em;text-decoration-thickness:2px;text-decoration-color:var(--velvet)}
 .note{font:600 clamp(11px,calc(var(--cw)*.05),15px)/1.25 var(--ui);color:#7a1019}.iced .note{color:#0d4d6e}
 .swing{animation:swing 1.3s ease-out}
 @keyframes swing{0%{transform:translateX(-50%) rotate(var(--r)) rotateX(90deg)}25%{transform:translateX(-50%) rotate(13deg)}50%{transform:translateX(-50%) rotate(-8deg)}75%{transform:translateX(-50%) rotate(4deg)}}
@@ -121,7 +121,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 @keyframes rise{0%{transform:translateY(110%) rotate(12deg)}14%{transform:translateY(-13vh) rotate(var(--r))}80%{transform:translateY(-19vh) rotate(var(--r));opacity:1}100%{transform:translateY(-27vh) rotate(var(--r));opacity:0}}
 .jolt{animation:jolt .5s}@keyframes jolt{15%{transform:translate(-12px,8px) rotate(-.6deg)}35%{transform:translate(10px,-7px) rotate(.5deg)}60%{transform:translate(-6px,3px)}80%{transform:translate(3px,0)}}
 #ranks{position:fixed;left:max(24px,2.2vw);bottom:max(22px,3.2vh);display:flex;flex-direction:column;gap:.1em;font:700 max(26px,2vw)/1.12 var(--hand);text-shadow:0 2px 12px #000,0 0 4px #000}
-#ranks b{font:600 max(15px,1vw)/1.5 var(--ui)}#ranks i{font-style:normal;margin-left:.5em;color:var(--ember)}#ranks .tip{font:600 max(16px,1.1vw)/1.4 var(--ui)}
+#ranks b{font:600 max(15px,1vw)/1.5 var(--ui)}#ranks i{font-style:normal;margin-inline-start:.5em;color:var(--ember)}#ranks .tip{font:600 max(16px,1.1vw)/1.4 var(--ui)}
 #poll{display:flex;margin-top:14px;width:min(440px,78vw);height:max(38px,2.5vw);border-radius:8px;overflow:hidden;font:700 max(17px,1.2vw)/1 var(--ui);animation:fadein .4s}
 #poll span{display:flex;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden;transition:flex-grow .6s cubic-bezier(.3,1.3,.4,1);flex:calc(1 - var(--s)) 1 0;background:var(--paper);color:var(--ink)}#poll span+span{flex-grow:var(--s);background:var(--velvet);color:#fff3dc;justify-content:flex-end}
 
@@ -140,17 +140,17 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 @keyframes beat{0%{scale:1.9;opacity:0}22%{scale:1;opacity:1}75%{opacity:1}100%{scale:.86;opacity:0}}
 @keyframes beatbig{0%{scale:1.5;opacity:0}20%{scale:1;opacity:.62}70%{opacity:.4}100%{scale:.8;opacity:0}}
 /* a score card is a small stack of slips, one per slip in the sack */
-#strip{position:absolute;left:max(20px,2vw);right:max(230px,17vw);bottom:max(20px,2.6vh);display:none;align-items:flex-end;gap:clamp(26px,2.9vw,54px);height:clamp(62px,9.6vh,100px)}.round #strip{display:flex}
-.card{position:relative;flex:0 1 calc(100%/var(--n));max-width:210px;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:10px;padding:0 12px;border:0;border-left:8px solid var(--c);border-radius:3px;background:linear-gradient(176deg,#fdf3dc,#ecd9b2);color:var(--ink);text-align:left;cursor:default;transition:box-shadow .3s}
+#strip{position:absolute;inset-inline:max(20px,2vw) max(230px,17vw);bottom:max(20px,2.6vh);display:none;align-items:flex-end;gap:clamp(26px,2.9vw,54px);height:clamp(62px,9.6vh,100px)}.round #strip{display:flex}
+.card{position:relative;flex:0 1 calc(100%/var(--n));max-width:210px;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:10px;padding:0 12px;border:0;border-inline-start:8px solid var(--c);border-radius:3px;background:linear-gradient(176deg,#fdf3dc,#ecd9b2);color:var(--ink);text-align:start;cursor:default;transition:box-shadow .3s}
 .card b{font:700 clamp(21px,3.5vh,34px)/1.05 var(--hand);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.card i{font:400 clamp(24px,4vh,42px)/1 var(--show);font-style:normal}.card span{grid-column:1/-1;font:600 clamp(12px,1.7vh,16px)/1.2 var(--ui);color:#7a1019}
 .card.free{cursor:pointer}.card.me{outline:4px solid var(--c);outline-offset:3px}.card.up{animation:up .6s cubic-bezier(.2,1.5,.4,1)}@keyframes up{35%{transform:translateY(-16%) rotate(-2deg) scale(1.07)}}
 .card:nth-child(n+11){display:none}
-#noPhone{position:absolute;left:max(20px,2vw);bottom:calc(max(20px,2.6vh) + clamp(62px,9.6vh,100px) + 46px);font-size:max(16px,1.1vw);display:none;text-shadow:0 1px 8px #000}.round #noPhone{display:block}
+#noPhone{position:absolute;inset-inline-start:max(20px,2vw);bottom:calc(max(20px,2.6vh) + clamp(62px,9.6vh,100px) + 46px);font-size:max(16px,1.1vw);display:none;text-shadow:0 1px 8px #000}.round #noPhone{display:block}
 /* everyone's chance, shown before Santa reaches in */
 #odds{position:absolute;right:max(40px,3.4vw);top:max(84px,11.5vh);width:min(37vw,620px);display:flex;flex-direction:column;gap:clamp(5px,1vh,12px)}
 #odds h3{font:400 clamp(26px,2.5vw,46px)/1.1 var(--show);margin-bottom:.15em}#odds p{font-size:max(16px,1.1vw)}
 .odd{display:grid;grid-template-columns:minmax(0,8.4em) 1fr 3em;gap:14px;align-items:center;font:700 clamp(23px,3.7vh,36px)/1 var(--hand);animation:odd .5s calc(var(--i)*80ms) cubic-bezier(.2,1.2,.4,1) both}@keyframes odd{from{transform:translateX(60px);opacity:0}}
-.odd b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:.1em 0}.odd span{height:.62em;border-radius:3px;background:var(--c);width:calc(var(--w)*100%);min-width:6px;animation:bar .8s calc(.2s + var(--i)*80ms) cubic-bezier(.2,1,.4,1) both;transform-origin:0 50%}@keyframes bar{from{transform:scaleX(0)}}.odd i{font:600 .68em/1 var(--ui);text-align:right}
+.odd b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:.1em 0}.odd span{height:.62em;border-radius:3px;background:var(--c);width:calc(var(--w)*100%);min-width:6px;animation:bar .8s calc(.2s + var(--i)*80ms) cubic-bezier(.2,1,.4,1) both;transform-origin:0 50%}@keyframes bar{from{transform:scaleX(0)}}.odd i{font:600 .68em/1 var(--ui);text-align:end}
 #lateQ{display:flex;gap:16px;align-items:center;margin-bottom:14px}#qr2{flex:none;width:132px;padding:8px;background:#fff}#qr2 svg{display:block;width:100%;height:100%}
 
 /* ---------- opening a gift ---------- */
@@ -196,10 +196,23 @@ dialog input[type=text]{width:100%;height:56px;margin-top:6px;padding:0 14px;bor
  #lobby{left:0;right:0;overflow-y:auto;display:flex;flex-direction:column;padding:min(calc(max(112vw,62vh)*.5625 - 120px),29vh) 22px 22px;gap:18px}
  #lobby h1{font-size:clamp(44px,12.4vw,96px)}
  #ranks{position:static;order:5}#slips{flex:1 0 auto}#go{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:26px 22px 22px;background:linear-gradient(transparent,var(--night) 32%)}#awards{max-width:none}
- #draw{flex-direction:column;align-items:stretch;justify-content:flex-end;padding:0 22px 30px;gap:20px}#call{flex:none;font-size:clamp(54px,17vw,130px)}#call.long{font-size:clamp(40px,11vw,84px)}#drawSide{align-items:stretch;text-align:left}
- #odds{position:static;order:-1;width:100%;margin-top:auto}.odd:nth-of-type(n+6){display:none}.odd{grid-template-columns:minmax(0,5em) 1fr 2.6em}[data-view=draw] #draw{justify-content:flex-end}#strip{right:20px;bottom:78px;gap:22px}.card{padding:0 8px;border-left-width:5px;grid-template-columns:minmax(0,1fr);height:auto;padding-block:6px}.card span{display:none}.card:nth-child(n+6){display:none}#noPhone{bottom:calc(78px + clamp(62px,9.6vh,100px) + 40px)}
+ #draw{flex-direction:column;align-items:stretch;justify-content:flex-end;padding:0 22px 30px;gap:20px}#call{flex:none;font-size:clamp(54px,17vw,130px)}#call.long{font-size:clamp(40px,11vw,84px)}#drawSide{align-items:stretch;text-align:start}
+ #odds{position:static;order:-1;width:100%;margin-top:auto}.odd:nth-of-type(n+6){display:none}.odd{grid-template-columns:minmax(0,5em) 1fr 2.6em}[data-view=draw] #draw{justify-content:flex-end}#strip{inset-inline-end:20px;bottom:78px;gap:22px}.card{padding:0 8px;border-inline-start-width:5px;grid-template-columns:minmax(0,1fr);height:auto;padding-block:6px}.card span{display:none}.card:nth-child(n+6){display:none}#noPhone{bottom:calc(78px + clamp(62px,9.6vh,100px) + 40px)}
  #head{padding-top:74px;flex-wrap:wrap;align-items:center;gap:12px}#cta{margin:0;width:100%}#cta .btn{width:100%}#cta:empty{display:none}
 }
 @media (max-width:620px){#bar .t{display:none}#bar #resetB .t,#bar #undo .t{display:inline}#ways{gap:16px}#qr{width:124px}.slipform .btn{padding:0 16px}#start{padding:0 26px;font-size:20px}#ways{flex-wrap:wrap}#ways>div:last-child{flex-basis:100%}[data-view=draw] #santa,[data-view=finale] #santa{top:54px}#santa::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:14%;background:linear-gradient(var(--night),transparent)}[data-view=lobby] #santa::before{display:none}}
 @media (max-height:620px) and (min-aspect-ratio:13/10){#lobby{padding-top:62px;gap:10px}#lobby h1{font-size:42px}#lead{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#shout.on{clip-path:none}.light{opacity:.4}}
+
+/* ---------- Farsi: its own typefaces, more room above and below the letters, bars that grow from the right ---------- */
+:lang(fa){--show:"Lalezar","Gloock",Tahoma,serif;--ui:"Vazirmatn","Instrument Sans",Tahoma,sans-serif;--hand:"Caveat","Playpen Sans Arabic",Tahoma,cursive}
+:lang(fa) :is(h1,h2,#call,#intro h2,#odds h3,#shout b,#who){line-height:1.22;letter-spacing:0}
+:lang(fa) #lobby h1{font-size:clamp(42px,min(5.6vw,10.6vh),116px);line-height:1.12}:lang(fa) #call{font-size:clamp(48px,min(8.2vw,15vh),168px);line-height:1.15}:lang(fa) #call.long{font-size:clamp(38px,min(5.4vw,10.6vh),108px)}:lang(fa) #call small{line-height:1.3;margin-top:0}
+:lang(fa) #shout b{font-size:clamp(46px,min(8vw,14vh),150px);line-height:1.15}:lang(fa) #intro h2{font-size:clamp(48px,min(8vw,15vh),150px)}:lang(fa) #awards b{line-height:1.25}
+:lang(fa) :is(.card b,.odd b,.own,#slips button,.say,.pop){line-height:1.35}:lang(fa) #slips{font-size:calc(var(--fs,32px)*.86)}:lang(fa) .card b{font-size:clamp(18px,2.9vh,29px)}:lang(fa) .odd{font-size:clamp(20px,3.1vh,31px)}:lang(fa) .own{font-size:clamp(15px,calc(var(--cw)*.092),31px)}
+:lang(fa) :is(.slipform input,#gn){font-size:max(24px,1.6vw)}:lang(fa) .tag h3{line-height:1.35}:lang(fa) .note{line-height:1.45}:lang(fa) .odd span{transform-origin:100% 50%}:lang(fa) :is(.btn,.quiet,#bar button){line-height:1.4}
+:lang(fa) :is(.pop,.say,#rL b){font-family:"Playpen Sans Arabic","Caveat",Tahoma,cursive}
+#crowd,#last,#rL b,.pop{unicode-bidi:plaintext}
+#poll span{min-width:5.6em}
+:lang(fa) input:placeholder-shown{direction:rtl;unicode-bidi:isolate}
+:lang(fa) #drawSide{text-shadow:0 2px 14px #000,0 0 5px rgba(0,0,0,.8)}:lang(fa) #drawSide .btn{text-shadow:none}

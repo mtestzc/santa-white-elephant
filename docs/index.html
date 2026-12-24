@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Santa's white elephant</title>
 <meta name="claude:search" content="A white elephant gift exchange game for a TV. Names drop into a photo style Santa's sack as paper slips, and he pulls out the next player. Real looking gifts stand on snowy wooden shelves: players open one or steal one, steals land with a snowball, and a gift freezes in ice after three. Night, velvet and warm lights. Also called Yankee swap, Dirty Santa, name picker or gift swap tracker.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gloock&family=Instrument+Sans:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gloock&family=Instrument+Sans:wght@500;600;700&family=Lalezar&family=Playpen+Sans+Arabic:wght@700&family=Vazirmatn:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=30">
+<script src="lang.js?v=30"></script>
 </head><body data-view="lobby">
 <div id="world" aria-hidden="true">
   <div id="night" class="cover"></div>
@@ -60,9 +61,9 @@
   <label class="sw" id="backRow">You can't steal the same gift straight back<input type="checkbox" role="switch" id="rBack"></label>
   <label class="sw">The first player gets one last swap at the end<input type="checkbox" role="switch" id="rFinal"></label>
   <label class="sw">Phones can play along: snowballs, fireworks, bells and shouts<input type="checkbox" role="switch" id="rBalls"></label>
-  <label class="sw" id="gameRow">Play a snowball round before each name. More points, more slips in the sack<input type="checkbox" role="switch" id="rGame"></label>
-  <button class="btn" data-close>Done</button></dialog>
+  <label class="sw" id="gameRow">Play a snowball round before each name. More points, higher chance<input type="checkbox" role="switch" id="rGame"></label>
+  <button class="btn" data-close>Done</button><button class="quiet" id="langB" dir="auto">Switch to English</button></dialog>
 <dialog id="lateD" aria-labelledby="lh"><h2 id="lh">Someone arrived late?</h2><form id="lateF"><div id="lateQ" hidden><div id="qr2"></div><p>They can scan this with their phone, or you can type their name.</p></div><label for="late">Their name goes in the sack, and one more gift goes on the shelf.</label><input type="text" id="late" maxlength="24" autocomplete="off" aria-describedby="lateE" dir="auto"><p class="err" id="lateE" aria-live="polite"></p><button class="btn">Add player</button><button type="button" class="quiet" data-close>Cancel</button></form></dialog>
 
-<script src="qrcode.js?v=20"></script><script src="peerjs.min.js?v=20"></script><script src="fx.js?v=20"></script><script src="rig.js?v=20"></script><script src="santa.js?v=20"></script><script src="range.js?v=20"></script><script src="round.js?v=20"></script><script src="app.js?v=20"></script>
+<script src="qrcode.js?v=30"></script><script src="peerjs.min.js?v=30"></script><script src="fx.js?v=30"></script><script src="rig.js?v=30"></script><script src="santa.js?v=30"></script><script src="range.js?v=30"></script><script src="round.js?v=30"></script><script src="app.js?v=30"></script>
 </body></html>

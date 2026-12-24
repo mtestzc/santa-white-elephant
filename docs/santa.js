@@ -27,7 +27,7 @@ const upload=(n,img)=>{const t=tex[n]??=gl.createTexture();gl.bindTexture(gl.TEX
 const grid=(nx,ny)=>{const o=[];for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const a=y*(nx+1)+x,b=a+nx+1;o.push(a,a+1,b,b,a+1,b+1)}return new Uint16Array(o)};
 const layer=(name,nx,ny)=>{const b=gl.createBuffer(),d=grid(nx,ny);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,d,gl.STATIC_DRAW);ib[name]={b,n:d.length,v:new Float32Array((nx+1)*(ny+1)*8),nx,ny}};
 let cardImg,ctx2,cardC;
-function write(text){ctx2.globalCompositeOperation='source-over';ctx2.drawImage(cardImg,0,0,760,500);if(text){const L=text.split('\n');let s=230;const f=()=>ctx2.font=`700 ${s}px Caveat,"Segoe Print",cursive`;f();while(s>40&&Math.max(...L.map(l=>ctx2.measureText(l).width))>560){s-=4;f()}s=Math.min(s,L.length>1?150:230);f();
+function write(text){ctx2.globalCompositeOperation='source-over';ctx2.drawImage(cardImg,0,0,760,500);if(text){const L=text.split('\n');let s=230;const f=()=>ctx2.font=`700 ${s}px ${hand(text)}`;ctx2.direction=FARSI?'rtl':'ltr';f();while(s>40&&Math.max(...L.map(l=>ctx2.measureText(l).width))>560){s-=4;f()}s=Math.min(s,L.length>1?150:230);f();
  ctx2.globalCompositeOperation='multiply';ctx2.fillStyle='#4a1512';ctx2.textAlign='center';ctx2.textBaseline='middle';L.forEach((l,i)=>ctx2.fillText(l,338,262+(i-(L.length-1)/2)*s*.92));ctx2.globalCompositeOperation='source-over'}upload('card',cardC)}
 
 // ---------- the performance ----------
@@ -102,6 +102,6 @@ const api={ok:false,ready:null,LEAD,LIFT,
  at(m,t,text,dug=2.4){manual=true;if(text!=null)write(text);mode=m;now=100;t0=now-t;digAt=m==='dig'?t0:t0-dug;render(now);gl.finish()},
  test(k){manual=true;now=200;t0=now-(k.m==='hold'?3:1);mode=k.m;kicks=k.hit!=null?[{t:now-k.hit,p:1,d:1}]:[];laughAt=k.laugh!=null?now-k.laugh:-9;render(now);gl.finish()}};
 api.ready=(async()=>{try{init();const[one,two,parts,armI,c]=await Promise.all(['santa1.jpg','santa2b.jpg','parts.png','arm.webp','card.jpg'].map(load));upload('one',one);upload('two',two);upload('parts',parts);upload('arm',armI);cardImg=c;cardC=document.createElement('canvas');cardC.width=760;cardC.height=500;ctx2=cardC.getContext('2d');
- layer('body',RIG.body.nx,RIG.body.ny);layer('sack',RIG.sack.nx,RIG.sack.ny);layer('arm',10,14);layer('card',14,4);await document.fonts?.load('700 100px Caveat').catch(()=>{});write('');api.ok=true;now=1;render(now);document.getElementById('world').classList.add('live');return true}catch(e){console.warn('Santa falls back to still photos',e);return false}})();
+ layer('body',RIG.body.nx,RIG.body.ny);layer('sack',RIG.sack.nx,RIG.sack.ny);layer('arm',10,14);layer('card',14,4);await handReady();write('');api.ok=true;now=1;render(now);document.getElementById('world').classList.add('live');return true}catch(e){console.warn('Santa falls back to still photos',e);return false}})();
 cv.addEventListener('webglcontextlost',()=>{api.ok=false;document.getElementById('world').classList.remove('live')});
 requestAnimationFrame(loop);return api})();
