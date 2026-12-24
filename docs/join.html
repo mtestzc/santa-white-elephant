@@ -22,31 +22,45 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #panel{display:flex;flex-direction:column;gap:12px}#panel h2{font:600 18px/1.3 var(--ui);margin:4px 0 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{min-height:74px;border-radius:14px;font:600 22px var(--ui)}
 .open{background:var(--paper);color:var(--ink)}.take{background:var(--velvet);color:#fff3dc}.two button[aria-pressed=false]{opacity:.42}.two button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ember)}
-.names{display:flex;flex-wrap:wrap;gap:9px}.names button{padding:9px 16px 11px;border-radius:3px;background:linear-gradient(174deg,#fdf3dc,#ecd9b2);color:var(--ink);font:700 27px/1 var(--hand);min-height:46px}.names button[aria-pressed=true]{background:var(--velvet);color:#fff3dc;transform:rotate(-2deg) scale(1.06)}
+.names{display:flex;flex-wrap:wrap;gap:9px}.names button{padding:9px 16px 11px;border-radius:3px;background:linear-gradient(174deg,#fdf3dc,#ecd9b2);color:var(--ink);font:700 27px/1 var(--hand);min-height:46px}.names small{font:600 15px/1 var(--ui);margin-left:8px;opacity:.75}.toys.one{grid-template-columns:1fr}.names button[aria-pressed=true]{background:var(--velvet);color:#fff3dc;transform:rotate(-2deg) scale(1.06)}
 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px}.gifts button{background:none;padding:0 0 8px;border-radius:12px;font:600 15px/1.2 var(--ui);overflow-wrap:anywhere}.gifts img{display:block;width:100%;aspect-ratio:550/472;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}.gifts .f img{transform:scaleX(-1)}.gifts small{display:block;font:700 21px/1 var(--hand);color:#ffd9a5}
 .gifts button[aria-pressed=true]{background:rgba(255,196,119,.24);box-shadow:0 0 0 3px var(--ember)}
 #sure{position:sticky;bottom:12px;z-index:4;background:#fff3dc;color:#7a1019}
 /* the snowball and the toys */
 #yard{display:flex;flex-direction:column;gap:12px;margin-top:4px}
-#pit{position:relative;height:clamp(118px,19vh,168px);display:grid;place-items:center;touch-action:none}
-#ball{width:clamp(112px,18vh,156px);aspect-ratio:1;border-radius:50%;padding:0;background:radial-gradient(circle at 34% 26%,#fff,#e4eef8 55%,#a9c0d6);color:#173349;font:600 18px/1.2 var(--ui);box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 60px rgba(190,220,255,.16);touch-action:none;will-change:transform}
-#ball:active{transform:none}#ball.new{animation:pack .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pack{from{transform:scale(.2);opacity:0}}
+/* the pad is a small copy of the TV: drag to aim, let go to throw */
+#pad{--ar:1;--me:#ffd450;position:relative;align-self:center;width:min(100%,calc(var(--h,40vh)*var(--ar)));aspect-ratio:var(--ar);border-radius:16px;overflow:hidden;touch-action:none;cursor:crosshair;background:#0a1322 url(santa1.jpg) center/100% 100%;box-shadow:0 0 0 2px rgba(246,232,203,.28),0 14px 40px rgba(0,0,0,.55)}
+#pad[data-bg=l]{background-size:227.3% 128.2%;background-position:10.7% 18.2%}#pad[data-bg=b]{background-image:linear-gradient(rgba(4,8,17,.35),rgba(4,8,17,.35)),url(night.jpg)}
+#pad canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ring{position:absolute;left:50%;top:44%;width:58px;height:58px;margin:-29px 0 0 -29px;border:4px solid var(--me);border-radius:50%;pointer-events:none;filter:drop-shadow(0 0 4px #000)}#ring::before,#ring::after{content:"";position:absolute;background:var(--me);left:50%;top:50%}#ring::before{width:4px;height:78px;margin:-39px 0 0 -2px;-webkit-mask:linear-gradient(#000 26%,transparent 0 74%,#000 0);mask:linear-gradient(#000 26%,transparent 0 74%,#000 0)}#ring::after{height:4px;width:78px;margin:-2px 0 0 -39px;-webkit-mask:linear-gradient(90deg,#000 26%,transparent 0 74%,#000 0);mask:linear-gradient(90deg,#000 26%,transparent 0 74%,#000 0)}
+.hot #ring{box-shadow:0 0 0 7px rgba(255,177,61,.6),0 0 30px 10px rgba(255,150,40,.6)}
+#snow{position:absolute;left:50%;bottom:-16px;width:74px;height:74px;margin-left:-37px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 26%,#fff,#e4eef8 55%,#a9c0d6);box-shadow:0 8px 22px rgba(0,0,0,.6)}#snow.new{animation:pack .3s cubic-bezier(.2,1.6,.4,1)}@keyframes pack{from{transform:scale(.2);opacity:0}}
+#how{position:absolute;inset:auto 0 66px;text-align:center;font-weight:600;font-size:17px;pointer-events:none;text-shadow:0 1px 8px #000,0 0 3px #000;transition:opacity .4s}.threw #how{opacity:0}
+.plus{position:absolute;z-index:3;transform:translate(-50%,-50%);font:700 46px/1 var(--hand);color:#ffe7b8;text-shadow:0 2px 12px #000,0 0 3px #000;pointer-events:none;white-space:nowrap;animation:plus 1s cubic-bezier(.2,1.3,.4,1) both}.plus.bad{color:#ff9c8c}@keyframes plus{0%{transform:translate(-50%,0) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-160%);opacity:0}}
+/* during a round there is only the score, the pad and what things are worth */
+#rd{display:none}.round #rd{display:block}.round .pic,.round #panel,.round .toys,.round #words,.round #pts,.round #p,.round #tip{display:none!important}
+.round main{padding-top:max(18px,env(safe-area-inset-top));justify-content:space-evenly;gap:10px}.round h1{font-size:clamp(34px,10vw,54px);text-align:center}
+#rdS{text-align:center;font-size:18px;min-height:2.8em}#rdT{height:12px;border-radius:6px;background:rgba(246,232,203,.16);overflow:hidden;margin:12px 0 16px}#rdT i{display:block;height:100%;background:var(--ember);transform-origin:0 50%}
+#rdN{display:flex;justify-content:space-around;text-align:center;align-items:end}#rdN b{display:block;font:400 clamp(48px,15vw,78px)/1 Gloock,Georgia,serif;color:#fff3dc}#rdN div.go2 b{animation:hot2 .4s}@keyframes hot2{35%{transform:scale(1.22);color:var(--ember)}}
+#worth{display:none;justify-content:center;gap:20px}.round #worth{display:flex}#worth div{display:flex;flex-direction:column;align-items:center;font:700 29px/1 var(--hand);color:#ffe0a3;gap:3px}#worth img{height:50px;max-width:58px;object-fit:contain}#worth .bad{color:#ff9c8c}
+@media(orientation:landscape) and (max-height:520px){.round main{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:10px 18px}.round h1{font-size:30px}.round #yard{grid-column:2;grid-row:1/9;--h:88vh;margin:0}#pad{width:min(62vw,calc(var(--h,40vh)*var(--ar)))}.round #rdN b{font-size:46px}.round #worth{gap:12px}}
 .toys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.toys button{min-height:70px;border-radius:14px;background:rgba(246,232,203,.13);font:600 16px/1.2 var(--ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.toys svg{width:27px;height:27px;fill:none;stroke:var(--ember);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .toys button.hot{animation:hot .5s}@keyframes hot{30%{transform:scale(1.12) rotate(-4deg);background:rgba(255,196,119,.45)}}.toys [aria-expanded=true]{background:var(--paper);color:var(--ink)}.toys [aria-expanded=true] svg{stroke:var(--velvet)}
 #words{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#words button{min-height:50px;border-radius:4px;background:linear-gradient(174deg,#fdf3dc,#ecd9b2);color:var(--ink);font:700 23px/1 var(--hand)}
 #tip{font-size:16px;text-align:center;color:#d9cdb4}
 body.turn main{justify-content:flex-start;padding-top:27vh}body.turn{background:#8d0e1a}body.turn .pic{background-image:linear-gradient(transparent 46%,#8d0e1a 98%),url(santa2.jpg);background-position:0 0,52% 8%}
 body.cold .pic{filter:saturate(.45) brightness(.8)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#slip{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#slip,.plus{display:none}}
 </style></head><body><div class="pic" role="img" aria-label="Santa with his sack"></div>
 <main><div id="pts" hidden></div><h1 id="h" aria-live="assertive">Put your name in Santa's sack</h1><p id="p"></p>
 <form id="f"><input id="n" maxlength="24" autocomplete="given-name" placeholder="Your name" aria-label="Your name" aria-describedby="e" dir="auto"><button class="go" id="b">Drop it in</button><p class="err" id="e" aria-live="polite"></p></form>
 <div id="panel"></div>
-<div id="yard" hidden><div id="pit"><button id="ball" aria-label="Throw a snowball">Flick me</button></div>
+<div id="rd"><p id="rdS" aria-live="polite"></p><div id="rdT"><i></i></div><div id="rdN"><div><b id="rdP">0</b>points this round</div><div id="rdK"><b>1</b><span>slip in the sack</span></div></div></div>
+<div id="yard" hidden><div id="pad" data-bg="l" role="button" tabindex="0" aria-label="Aim and throw a snowball. Arrow keys aim, Enter throws."><canvas id="mini"></canvas><div id="ring"></div><div id="snow"></div><div id="how">Drag to aim. Let go to throw.</div></div><div id="worth"></div>
  <div id="words" hidden></div>
  <div class="toys"><button id="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12v9M12 12 7 7M12 12l5-5M12 12H5M12 12h7M12 12V4M9.500 15.500l-2 2M14.500 15.500l2 2"/></svg>Firework</button><button id="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a5 5 0 0 0-5 5c0 5-2 6-2 7h14c0-1-2-2-2-7a5 5 0 0 0-5-5zM12 4V2.500M10 19.500a2 2 0 0 0 4 0"/></svg>Bell</button><button id="shout" aria-expanded="false" aria-controls="words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Shout</button></div>
- <p id="tip">Flick up to aim. Hit Santa's face for 3 points, or his pom pom for 5.</p></div></main>
-<script src="peerjs.min.js"></script>
+ <p id="tip"></p></div></main>
+<script src="peerjs.min.js"></script><script src="range.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),code=location.hash.slice(1).toUpperCase(),K='santa-slip-'+code,byPeer=code.length===8;
@@ -59,16 +73,18 @@ let was={},shown='';
 const head=(h,p,c='')=>{$('h').textContent=h;$('p').textContent=p||'';document.body.className='play '+c;$('f').hidden=true};
 const waitScreen=()=>{head(me.name+', you’re in the sack!',byPeer?'Santa will call you. Until then, make some noise on the TV.':'Watch the TV.');$('yard').hidden=!byPeer};
 function news(d){if(!d||typeof d!=='object')return;
- if(d.reset){keep(null);was={};shown='';document.body.className='';$('h').textContent="Put your name in Santa's sack";$('p').textContent='';$('f').hidden=false;$('yard').hidden=true;$('pts').hidden=true;$('panel').replaceChildren();$('n').value='';return}
+ if(d.h){scored(d.h);return}
+ if(d.reset){endRd();keep(null);was={};shown='';document.body.className='';$('h').textContent="Put your name in Santa's sack";$('p').textContent='';$('f').hidden=false;$('yard').hidden=true;$('pts').hidden=true;$('panel').replaceChildren();$('n').value='';return}
  const s=d.s;if(!s||!me)return;
+ if(s.col)$('pad').style.setProperty('--me',s.col);if(s.rd){round(s);was=s;return}endRd();$('pad').dataset.bg=s.bg||'d';$('pad').style.setProperty('--ar',s.bg==='l'?1:s.ar||1.78);
  if(s.turn){if(s.ask)head('What did you get?','Unwrap it, then write it here.','turn');else if(s.lost)head('Your gift was stolen!',`${s.lost[1]} took “${s.lost[0]}”. Choose another one.`,'turn');else if(s.fin)head('One last swap!',`Trade your “${s.gift}” for another gift, or keep it.`,'turn');else head("It's your turn!",s.take.length?'Open a gift, or steal one.':'Choose a gift to open.','turn');if(!was.turn)buzz(s.lost?[500]:[200,90,200,90,400])}
  else if(s.ph==='done'&&s.gift)head('“'+s.gift+'” is yours!','Merry Christmas! Send up some fireworks.');
- else if(s.gift)head('You have “'+s.gift+'”','Guard it. Someone might steal it.');
- else waitScreen();
- $('yard').hidden=!s.fun||s.turn;$('pts').hidden=!s.pts||s.turn;$('pts').textContent=s.pts+(s.pts===1?' point':' points');if(s.pts>(was.pts||0)&&was.ph)buzz(40);
+ else if(s.gift)head('You have “'+s.gift+'”',s.fun===1&&s.cur?s.cur+' is choosing now. Guard your gift!':'Guard it. Someone might steal it.');
+ else{waitScreen();if(s.fun===1&&s.cur)$('p').textContent=s.cur+' is choosing a gift. The snowballs start again after that.';else if(s.pct)$('p').textContent=s.who?`You have ${s.slips} ${s.slips===1?'slip':'slips'} in the sack. That is a ${s.pct}% chance.`:'A snowball round is about to start. More points, more slips with your name.'}
+ $('yard').hidden=!s.fun||s.turn;for(const i of['pad','fire','bell'])$(i).hidden=s.fun===1;document.querySelector('.toys').classList.toggle('one',s.fun===1);$('tip').hidden=s.fun===1;if(s.ph==='lobby')$('tip').textContent='Practice time. Hit the ornaments, Santa’s face, or his pom pom for 5.';else if(!shaking)$('tip').textContent='';$('pts').hidden=!s.pts||s.turn;$('pts').textContent=s.pts+(s.pts===1?' point':' points');if(s.pts>(was.pts||0)&&was.ph)buzz(40);
  was=s;panel(s)}
 const art=i=>`gift${(i+Math.floor(i/6)*2)%6+1}`,flip=i=>Math.floor(i/6)%2?'f':'';
-function panel(s){const key=JSON.stringify([s.turn,s.ask,s.free,s.take,s.fin,s.vote&&[s.cur,s.vote],s.who,s.bet]);if(key===shown)return;shown=key;const P=$('panel');P.replaceChildren();
+function panel(s){const key=JSON.stringify([s.turn,s.ask,s.free,s.take,s.fin,s.vote&&[s.cur,s.vote],s.who,s.bet,s.pals,s.pal]);if(key===shown)return;shown=key;const P=$('panel');P.replaceChildren();
  if(s.turn&&s.ask){const f=el('form'),i=el('input'),b=el('button','go','Put it on the shelf');i.maxLength=40;i.placeholder='Coffee mug...';i.dir='auto';i.setAttribute('aria-label','What did you get?');f.append(i,b);f.onsubmit=e=>{e.preventDefault();if(!i.value.trim())return;i.blur();b.disabled=true;setTimeout(()=>b.disabled=false,2500);say({gift:i.value.trim()})};P.append(f);return}
  if(s.turn){let pick=null;const sure=el('button','go');sure.id='sure';sure.hidden=true;
   const group=(t,L)=>{if(!L.length)return;P.append(el('h2','',t));const g=el('div','gifts');for(const[i,img,txt,who,go]of L){const b=el('button',flip(i)),m=new Image();m.src=art(i)+img+'.webp';m.alt=txt||'Wrapped gift';b.append(m);if(txt)b.append(txt);if(who){const w=el('small','',who);w.dir='auto';b.append(w)}b.setAttribute('aria-pressed','false');b.onclick=()=>{pick=i;for(const q of P.querySelectorAll('.gifts button'))q.setAttribute('aria-pressed',q===b);sure.textContent=go;sure.hidden=false;buzz(20)};g.append(b)}P.append(g)};
@@ -76,7 +92,8 @@ function panel(s){const key=JSON.stringify([s.turn,s.ask,s.free,s.take,s.fin,s.v
   sure.onclick=()=>{if(pick==null)return;sure.disabled=true;setTimeout(()=>sure.disabled=false,3500);say({pick});buzz([60,40,120])};P.append(sure);
   if(s.fin){const k=el('button','go','Keep my gift');k.onclick=()=>say({keep:1});P.append(k)}return}
  if(s.vote){P.append(el('h2','',`${s.cur} can open or steal. What should happen?`));const g=el('div','two');for(const[v,t,c]of[['o','Open one','open'],['s','Steal one','take']]){const b=el('button',c,t);if(s.vote!==1)b.setAttribute('aria-pressed',s.vote===v);b.onclick=()=>{for(const q of g.children)q.setAttribute('aria-pressed',q===b);say({vote:v});buzz(30)};g.append(b)}P.append(g)}
- if(s.who){const mine=s.who.find(q=>q[0]===s.bet);P.append(el('h2','',mine?`You guessed ${mine[1]}. Watch the TV!`:'Who will Santa pick next?'));const g=el('div','names');for(const[id,n]of s.who){const b=el('button','',n);b.dir='auto';b.setAttribute('aria-pressed',id===s.bet);b.onclick=()=>{for(const q of g.children)q.setAttribute('aria-pressed',q===b);say({bet:id});buzz(30)};g.append(b)}P.append(g)}}
+ if(s.who){const mine=s.who.find(q=>q[0]===s.bet);P.append(el('h2','',mine?`You guessed ${mine[1]}. Watch the TV!`:'Who will Santa pick next?'));const g=el('div','names');for(const[id,n,c]of s.who){const b=el('button','',n);b.dir='auto';if(c!=null)b.append(el('small','',c+'%'));b.setAttribute('aria-pressed',id===s.bet);b.onclick=()=>{for(const q of g.children)q.setAttribute('aria-pressed',q===b);say({bet:id});buzz(30)};g.append(b)}P.append(g)}
+ if(s.pals){const mine=s.pals.find(q=>q[0]===s.pal);P.append(el('h2','',mine?`Your points go to ${mine[1]} now.`:'You already had your turn. Who do you want to help? Your points go to them.'));const g=el('div','names');for(const[id,n]of s.pals){const b=el('button','',n);b.dir='auto';b.setAttribute('aria-pressed',id===s.pal);b.onclick=()=>{for(const q of g.children)q.setAttribute('aria-pressed',q===b);say({pal:id});buzz(30)};g.append(b)}P.append(g)}}
 // ---------- talking to the TV: a direct line when the Wi-Fi allows it, small requests when it doesn't ----------
 const viaServer=async name=>(await fetch('api/rooms/'+code+'/players',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name})})).json();
 let peer=null,answer=null,line=null;const host='santa-elephant-'+code,ask=md=>{const c=peer.connect(host,{metadata:md});setTimeout(()=>c?.close(),7000)};
@@ -105,15 +122,30 @@ let shaking=false;function listen(){if(shaking)return;shaking=true;let last=null
 $('bell').onclick=()=>{ringIt();const M=window.DeviceMotionEvent;if(!shaking&&M)(M.requestPermission?M.requestPermission():Promise.resolve('granted')).then(r=>r==='granted'&&listen()).catch(()=>{})};
 ['Steal it!','Don’t do it!','Ho ho ho!','Nooo!','So lucky!','Hurry up!'].forEach((t,i)=>{const b=el('button','',t);b.onclick=()=>{if(may()){buzz(30);say({shout:i});b.animate?.([{transform:'scale(1)'},{transform:'scale(1.15) rotate(-4deg)'},{transform:'scale(1)'}],280)}};$('words').append(b)});
 $('shout').onclick=()=>{const o=$('words').hidden;$('words').hidden=!o;$('shout').setAttribute('aria-expanded',o)};
-// flick the snowball: direction aims it left or right, speed aims it higher
-const B=$('ball');let grab=null,flying=false;
-B.onpointerdown=e=>{if(flying)return;B.setPointerCapture(e.pointerId);grab={x:e.clientX,y:e.clientY,p:[[e.clientX,e.clientY,e.timeStamp]]};B.style.transition='none'};
-B.onpointermove=e=>{if(!grab)return;grab.p.push([e.clientX,e.clientY,e.timeStamp]);if(grab.p.length>6)grab.p.shift();B.style.transform=`translate(${e.clientX-grab.x}px,${Math.min(40,e.clientY-grab.y)}px)`};
-const back=()=>{B.style.transition='transform .3s cubic-bezier(.2,1.6,.4,1)';B.style.transform=''};
-function launch(vx,vy,aim){if(!may()){back();return}flying=true;const sp=Math.max(.7,Math.hypot(vx,vy));B.style.transition='transform .42s cubic-bezier(.2,.4,.6,1)';B.style.transform=`translate(${vx/sp*260}px,${-innerHeight*.95}px) scale(.16)`;buzz(40);
- say(aim?{ball:1,x:Math.max(0,Math.min(1,.55+vx/Math.abs(vy||1)*.85)),y:Math.max(0,Math.min(1,.86-sp*.26))}:{ball:1});
- setTimeout(()=>{B.style.transition='none';B.style.transform='';B.classList.remove('new');void B.offsetWidth;B.classList.add('new');flying=false},520)}
-B.onpointerup=e=>{if(!grab)return;const p=grab.p,a=p[0],z=p[p.length-1],dt=Math.max(8,z[2]-a[2]),vx=(z[0]-a[0])/dt,vy=(z[1]-a[1])/dt,moved=Math.hypot(e.clientX-grab.x,e.clientY-grab.y);grab=null;if(moved<12)launch((Math.random()-.5)*.6,-1.2,false);else if(vy<-.25)launch(vx,vy,true);else back()};
-B.onpointercancel=()=>{grab=null;back()};B.onclick=e=>{if(e.detail===0)launch(0,-1.2,false)};
+// ---------- aiming: drag on the pad, let go to throw ----------
+const pad=$('pad'),ring=$('ring'),snow=$('snow');let ax=.5,ay=.44,down=false,loaded=0,queued=null,lastA=0;
+const clamp=v=>Math.max(0,Math.min(1,v)),place=()=>{ring.style.left=ax*100+'%';ring.style.top=ay*100+'%'};
+const aim=e=>{const r=pad.getBoundingClientRect();ax=clamp((e.clientX-r.left)/r.width);ay=clamp((e.clientY-r.top)/r.height);place();const t=performance.now();if(line?.open&&t-lastA>32){lastA=t;try{line.send({a:[+ax.toFixed(3),+ay.toFixed(3)]})}catch{}}};
+function throwIt(){const t=performance.now();if(t<loaded){queued??=setTimeout(()=>{queued=null;throwIt()},loaded-t+5);return}if(rd&&!rd.live)return;const wait=line?.open?460:1250;loaded=t+wait;pad.classList.add('threw');buzz(25);say({ball:1,x:+ax.toFixed(3),y:+ay.toFixed(3),...(rd&&!line?.open?{t:+((performance.now()-rd.t0)/1000).toFixed(2)}:{})});
+ const r=pad.getBoundingClientRect();snow.classList.remove('new');const an=snow.animate?.([{transform:'none'},{transform:`translate(${(ax-.5)*r.width}px,${ay*r.height-r.height+21}px) scale(.2)`,opacity:0}],{duration:260,easing:'cubic-bezier(.2,.5,.5,1)',fill:'forwards'});setTimeout(()=>{an?.cancel();void snow.offsetWidth;snow.classList.add('new')},wait-120)}
+pad.onpointerdown=e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch{}down=true;lastA=0;aim(e)};
+pad.onpointermove=e=>{if(down)aim(e)};pad.onpointerup=e=>{if(!down)return;down=false;aim(e);throwIt()};pad.onpointercancel=()=>down=false;
+pad.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){ax=clamp(ax+k[0]*.05);ay=clamp(ay+k[1]*.07);place();if(line?.open)line.send({a:[ax,ay]})}else if(e.key==='Enter'||e.key===' ')throwIt();else return;e.preventDefault()};
+function plus(t,bad){const e=el('div','plus'+(bad?' bad':''),t);e.style.left=Math.max(.32,Math.min(.68,ax))*100+'%';e.style.top=Math.max(.3,ay)*100+'%';pad.append(e);setTimeout(()=>e.remove(),1000)}
+function scored([n,c,k]){pad.classList.toggle('hot',c>=3);if(n>0){plus((k==='santa'?'Santa! ':'')+'+'+n+(c>=3?' x2':''));buzz(n>=10?[40,40,90]:45)}else if(n<0){plus(String(n),true);buzz([160])}}
+// ---------- the snowball round ----------
+let rd=null;
+function round(s){const d=s.rd,t0=performance.now()-d.t*1000,R=Range.ROUNDS[d.i];
+ if(!rd||rd.seed!==d.seed){rd={seed:d.seed,T:Range.plan(d.seed,d.i,d.n,d.lv),live:false,got:0};if(!Range.img.red)Range.load();pad.classList.remove('hot','threw');pad.dataset.bg='d';
+  document.body.className='play round';$('f').hidden=true;$('yard').hidden=false;pad.hidden=false;$('h').textContent=R.t;buzz([90,60,90]);
+  $('worth').replaceChildren(...R.show.map(k=>{const e=el('div',Range.POINTS[k]<0?'bad':''),m=new Image();m.src='t-'+k+'.webp';m.alt=k;e.append(m,(Range.POINTS[k]>0?'+':'')+Range.POINTS[k]);return e}));requestAnimationFrame(tick)}
+ pad.style.setProperty('--ar',d.ar);rd.t0=t0;for(const i of d.gone||[])if(rd.T[i])rd.T[i].hit??=1;
+ if(d.got>rd.got){const e=$('rdP').parentNode;e.classList.remove('go2');void e.offsetWidth;e.classList.add('go2')}rd.got=d.got;$('rdP').textContent=d.got;
+ const pal=s.pals?.find(q=>q[0]===s.pal);$('rdK').firstChild.textContent=s.pals?(pal?pal[1]:'You'):s.slips||1;$('rdK').lastChild.textContent=s.pals?(pal?'gets your points':'throw for fun'):(s.slips===1?'slip in the sack':'slips in the sack')}
+function tick(){if(!rd)return;const t=(performance.now()-rd.t0)/1000,live=t>=0&&t<Range.LEN;if(live&&!rd.live){buzz(200);$('rdS').textContent=line?.open?'Look at the TV! Drag here to aim, let go to throw.':'Drag to aim, let go to throw.'}else if(t<0){const n=Math.ceil(-t);$('rdS').textContent=n>3?Range.ROUNDS[was.rd?.i??0].s+' Every 10 points is one more slip with your name.':'Starting in '+n}else if(!live&&rd.live)$('rdS').textContent='Time! Santa is counting the slips.';
+ rd.live=live;$('rdT').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,1-t/Range.LEN))})`;
+ const c=$('mini'),show=!line?.open;if(show){const D=Math.min(2,devicePixelRatio||1),w=pad.clientWidth,h=pad.clientHeight;if(c.width!==Math.round(w*D)){c.width=Math.round(w*D);c.height=Math.round(h*D)}const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);if(live)for(const T of rd.T)Range.draw(g,T,t,w,h,D)}else if(c.width>1)c.width=1;
+ if(t<Range.LEN+9)requestAnimationFrame(tick);else endRd()}
+function endRd(){if(!rd)return;rd=null;$('mini').width=1;pad.classList.remove('hot');document.body.classList.remove('round')}
 }
 </script></body></html>

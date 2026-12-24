@@ -12,9 +12,22 @@ A white elephant gift exchange game for the TV. Santa pulls each player's name f
 4. That player opens a wrapped gift or steals an open one. If your gift is stolen, you open a new one.
 5. Each steal freezes the gift a little more. After three it is locked in ice.
 
+## The snowball round
+
+Before every pick there is a 20 second round. Players aim a crosshair on the TV by dragging on their phone and let go to throw.
+
+* Ornament 3, gingerbread man 4, bell 5, star 10, Santa's pom pom 5 (once per round), coal minus 5. Three hits in a row count double.
+* There are six kinds of round, from "Warm up" to "Everything at once", and every round is a little faster.
+* Every 10 points put one more slip with your name in the sack, so more points mean a higher chance to be picked. Everyone always has at least one slip.
+* Players who already had their turn can throw for a friend.
+* While someone chooses a gift, the snowball game stops.
+* No phone? Click your name on the TV, then click the targets. The round can be skipped, ended early, or turned off in the house rules.
+
+`range.js` holds the targets and is shared by the TV and the phones, `round.js` draws the round, and `app.js` keeps the score and does the weighted pick (`drawOne`).
+
 ## What phones can do
 
-* Flick a snowball to aim it at Santa: 3 points for his face, 5 for his pom pom. Hit him too often and he throws one back.
+* Practice in the lobby: drag to aim, let go to throw. Hit Santa too often and he throws one back.
 * Launch fireworks, ring a bell (tap or shake), and shout a message onto the TV.
 * Guess who Santa picks next, and vote on whether the player should open or steal.
 * Play a whole turn: choose or steal a gift and write what was inside.

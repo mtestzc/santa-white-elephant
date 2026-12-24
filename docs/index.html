@@ -11,6 +11,7 @@
   <div id="santa" class="cover"><div class="shot" id="s1"></div><div class="shot" id="wig"></div><div class="shot" id="s2"></div><div id="ink"></div><canvas id="puppet"></canvas></div>
   <div id="veil"></div>
 </div>
+<canvas id="range" aria-hidden="true"></canvas>
 
 <div id="app">
 <nav id="bar" aria-label="Game controls">
@@ -19,6 +20,7 @@
   <button id="rulesB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="t">House rules</span></button>
   <button id="soundB" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="waves" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path id="mute" d="m17 9 5 6m0-6-5 6"/></svg></button>
   <button id="fullB" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="stopB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg><span class="t">End round</span></button>
   <button id="resetB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg><span class="t">Reset</span></button>
 </nav>
 
@@ -35,7 +37,11 @@
   <div id="go"><p id="cnt"></p><button id="start" class="btn">Start the game</button></div>
 </main>
 
-<section id="draw" class="screen"><h2 id="call" aria-live="polite"></h2><div id="drawSide"><div id="awards"></div><p id="left"></p><button id="pick" class="btn"></button></div></section>
+<section id="draw" class="screen"><h2 id="call" aria-live="polite"></h2><div id="drawSide"><div id="awards"></div><p id="left"></p><button id="pick" class="btn"></button><button id="skip" class="quiet" hidden>Skip it, just pick a name</button></div>
+  <div id="odds" hidden></div>
+  <div id="intro" hidden><h2 id="rT"></h2><p id="rS"></p><div id="rL"></div><div id="rN" aria-live="polite"></div></div>
+  <div id="last" aria-hidden="true"></div>
+  <div id="strip"></div><p id="noPhone" hidden>No phone? Click your name, then click the targets.</p></section>
 
 <section id="board" class="screen"><header id="head"><div><h2 id="who" aria-live="polite"></h2><p id="hint"></p><div id="poll" hidden aria-live="polite"><span></span><span></span></div></div><div id="cta"></div></header><div id="shelves"></div></section>
 </div>
@@ -54,8 +60,9 @@
   <label class="sw" id="backRow">You can't steal the same gift straight back<input type="checkbox" role="switch" id="rBack"></label>
   <label class="sw">The first player gets one last swap at the end<input type="checkbox" role="switch" id="rFinal"></label>
   <label class="sw">Phones can play along: snowballs, fireworks, bells and shouts<input type="checkbox" role="switch" id="rBalls"></label>
+  <label class="sw" id="gameRow">Play a snowball round before each name. More points, more slips in the sack<input type="checkbox" role="switch" id="rGame"></label>
   <button class="btn" data-close>Done</button></dialog>
-<dialog id="lateD" aria-labelledby="lh"><h2 id="lh">Someone arrived late?</h2><form id="lateF"><label for="late">Their name goes in the sack, and one more gift goes on the shelf.</label><input type="text" id="late" maxlength="24" autocomplete="off" aria-describedby="lateE" dir="auto"><p class="err" id="lateE" aria-live="polite"></p><button class="btn">Add player</button><button type="button" class="quiet" data-close>Cancel</button></form></dialog>
+<dialog id="lateD" aria-labelledby="lh"><h2 id="lh">Someone arrived late?</h2><form id="lateF"><div id="lateQ" hidden><div id="qr2"></div><p>They can scan this with their phone, or you can type their name.</p></div><label for="late">Their name goes in the sack, and one more gift goes on the shelf.</label><input type="text" id="late" maxlength="24" autocomplete="off" aria-describedby="lateE" dir="auto"><p class="err" id="lateE" aria-live="polite"></p><button class="btn">Add player</button><button type="button" class="quiet" data-close>Cancel</button></form></dialog>
 
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="fx.js"></script><script src="rig.js"></script><script src="santa.js"></script><script src="app.js"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="fx.js"></script><script src="rig.js"></script><script src="santa.js"></script><script src="range.js"></script><script src="round.js"></script><script src="app.js"></script>
 </body></html>
