@@ -1,0 +1,8 @@
+{
+  "name": "santa-white-elephant",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

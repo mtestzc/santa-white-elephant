@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa's white elephant</title>
+<meta name="claude:search" content="A white elephant gift exchange game for a TV. A photo style Santa reaches into his sack and pulls out a card with the next player's name. The host then opens a gift or steals one, and gift cards freeze a little more with each steal until they lock after three. Deep red velvet look. Also called Yankee swap, Dirty Santa, name picker or gift swap tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark;--red:#4d0914;--deep:#2e050c;--night:#070e18;--cream:#fdf1dc;--burlap:#d9ab6c;--ice:#c9ecfa}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--red);color:var(--cream);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+button{min-height:48px;padding:0 20px;border:0;border-radius:8px;font:700 17px Figtree,system-ui,sans-serif;background:rgba(255,241,220,.14);color:var(--cream);cursor:pointer}
+button:hover{background:rgba(255,241,220,.24)}
+button.main{background:var(--burlap);color:#2c1503}button.main:hover{background:#ecc48b}
+input[type=text]{height:48px;width:100%;padding:0 14px;border:0;border-radius:8px;background:var(--cream);color:#2c0a0f;font:17px Figtree,system-ui,sans-serif}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.err{color:#ffc3b5;font-size:15px;min-height:1.5em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#stage{position:relative;height:100vh;height:100dvh;min-height:560px;overflow:hidden;background:var(--night)}
+.frame{--w:max(100vw,min(177.8vh,215vw));position:absolute;top:0;left:clamp(100vw - var(--w),50vw - .52*var(--w),0px);width:var(--w);aspect-ratio:16/9;container-type:inline-size}
+.shot{position:absolute;inset:0;background-size:cover;transition:opacity .55s,transform 1.6s cubic-bezier(.2,.7,.2,1);transform-origin:64% 26%}
+#s1,#wig{background-image:url(santa1.jpg)}#s2{background-image:url(santa2.jpg);opacity:0;transform:scale(1.05)}
+#wig{-webkit-mask:radial-gradient(ellipse 27% 34% at 76% 84%,#000 55%,transparent);mask:radial-gradient(ellipse 27% 34% at 76% 84%,#000 55%,transparent)}
+.dig #s1{transform:scale(1.045);transform-origin:60% 70%;transition-duration:.55s,2.6s}
+.dig #wig{animation:wig .42s ease-in-out infinite alternate}
+@keyframes wig{0%{transform:translate(-.35%,.3%) scale(1.045)}50%{transform:translate(.3%,-.5%) scale(1.06) rotate(.25deg)}100%{transform:translate(.5%,.4%) scale(1.045) rotate(-.3deg)}}
+.show #s1,.show #wig{opacity:0}.show #s2{opacity:1;transform:none}
+#ink{position:absolute;left:63.7%;top:25.4%;width:15.6%;transform:translate(-50%,-50%) rotate(-3.6deg);text-align:center;font:700 5cqw/1 Caveat,cursive;color:#3a1210;white-space:nowrap;mix-blend-mode:multiply;clip-path:inset(-30% 100% -30% -5%)}
+.show #ink{clip-path:inset(-30% -8% -30% -5%);transition:clip-path .8s .55s linear}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fade{position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,rgba(7,14,24,.93));pointer-events:none}
+#draw{position:absolute;inset:auto 0 0;padding:0 clamp(16px,4vw,56px) clamp(20px,4vh,44px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+#draw h2{font-size:clamp(34px,6vw,84px);overflow-wrap:anywhere;flex:1 1 300px}
+#draw .btns{display:flex;gap:10px;flex-wrap:wrap}#draw button{min-height:56px;font-size:19px;padding:0 28px}
+#lobby{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);padding:28px 28px 22px;background:rgba(46,5,12,.93);overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+#lobby h1{font-size:40px}
+.lobbyOn .frame{left:max(100vw - 440px - var(--w)*.8,-.05*var(--w))}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:6px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+#chips li{display:flex;align-items:center;background:rgba(255,241,220,.13);border-radius:8px;padding-left:14px;font-weight:600;overflow-wrap:anywhere}
+#chips button{background:none;min-height:44px;width:44px;padding:0;font-size:20px;font-weight:400}
+#join{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;align-items:center}
+#qr{background:#fff;border-radius:8px;padding:10px;width:168px;height:168px}#qr svg{display:block;width:100%;height:100%}
+#join b{font-size:19px}#url{overflow-wrap:anywhere;font-size:15px}
+.rule{display:flex;gap:12px;align-items:flex-start;font-size:16px;padding:5px 0;cursor:pointer}.rule input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--burlap);flex:none}
+#start{width:100%;min-height:58px;font-size:20px;margin-top:auto;flex:none}
+@media(max-width:800px){#stage.lobbyOn{height:auto;min-height:100vh;overflow:clip}.lobbyOn .frame{position:relative;--w:150vw;left:-38vw}.lobbyOn .fade{display:none}#lobby{position:relative;width:100%;background:var(--deep)}}
+</style>
+<main id="stage" class="lobbyOn">
+  <div class="frame"><div class="shot" id="s1" role="img" aria-label="Santa reaching into a burlap sack on a snowy night"></div><div class="shot" id="wig"></div><div class="shot" id="s2"></div><div id="ink" aria-hidden="true"></div></div>
+  <canvas id="snow" aria-hidden="true"></canvas><div class="fade"></div>
+  <section id="draw" hidden><h2 id="call" aria-live="polite"></h2><div class="btns"><button id="toBoard">See gifts</button><button id="pick" class="main">Pick a name</button></div></section>
+  <section id="lobby">
+    <h1>Santa's white elephant</h1>
+    <div id="join" hidden><div id="qr"></div><div><b>Scan to join</b><p id="url"></p></div></div>
+    <form id="addF"><label for="nm">Add a player</label><div class="add"><input type="text" id="nm" maxlength="24" autocomplete="off" aria-describedby="nmE"><button>Add</button></div><p class="err" id="nmE" aria-live="polite"></p></form>
+    <div><p id="cnt" style="margin-bottom:8px"></p><ul id="chips"></ul></div>
+    <div><label class="rule"><input type="checkbox" id="rBack" checked>A stolen gift can't be taken straight back</label><label class="rule"><input type="checkbox" id="rFinal" checked>The first player gets one last swap at the end</label></div>
+    <button id="start" class="main">Start the game</button>
+  </section>
+</main>
+
+<style>
+#board{min-height:100vh;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:24px}
+.turn{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.turn h2{font-size:clamp(32px,4.6vw,60px);overflow-wrap:anywhere}.turn>div:first-child{flex:1 1 320px}
+#hint{font-size:19px;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#openF{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end;background:var(--deep);padding:18px;border-radius:12px}
+#gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.gift{position:relative;overflow:hidden;border-radius:12px;background:var(--deep);padding:0 0 16px;display:block;text-align:left;width:100%;font-weight:400;min-height:0;isolation:isolate}
+button.gift:hover{background:#3d0911;outline:3px solid var(--burlap)}
+.gift svg{display:block;width:100%;height:auto}
+.gift h3{font-size:21px;line-height:1.2;padding:12px 16px 0;overflow-wrap:anywhere}.gift p{padding:2px 16px 0;overflow-wrap:anywhere}
+.gift h3,.gift p{position:relative;z-index:2}.gift .st{font-weight:700;color:var(--ice);padding-top:8px;font-size:16px}
+.frost{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:12px;opacity:0;transition:opacity .9s}
+.f1 .frost,.f2 .frost,.f3 .frost{opacity:1}
+.frost::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.022 .05' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .96 0 0 0 0 1 -5 0 0 0 1.55'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23f)'/%3E%3C/svg%3E")}
+.frost::after{content:"";position:absolute;inset:0;border-radius:12px}
+.f1 .frost::before{-webkit-mask:radial-gradient(ellipse at 50% 55%,transparent 58%,#000);mask:radial-gradient(ellipse at 50% 55%,transparent 58%,#000)}
+.f1 .frost::after{box-shadow:inset 0 0 26px 6px rgba(201,236,250,.6)}
+.f2 .frost::before{-webkit-mask:linear-gradient(#000 40%,transparent 64%);mask:linear-gradient(#000 40%,transparent 64%)}
+.f2 .frost::after{box-shadow:inset 0 0 44px 12px rgba(201,236,250,.75)}
+.f3{background:#b5dcec;color:#0a2c3d}.f3 .st{color:#0a2c3d}
+.f3 .frost::before{-webkit-mask:linear-gradient(#000 52%,transparent 68%);mask:linear-gradient(#000 52%,transparent 68%)}.f3 .frost::after{box-shadow:inset 0 0 50px 14px #e9f9ff;background:linear-gradient(rgba(190,232,248,.5),rgba(190,232,248,0) 66%)}
+.lock{position:absolute;z-index:2;top:14px;right:14px;width:46px!important;color:#0a2c3d}
+.hit{animation:hit .5s}@keyframes hit{25%{transform:translateX(-7px) rotate(-1deg)}60%{transform:translateX(6px) rotate(1deg)}}
+#end{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+#end div{background:var(--burlap);color:#2c1503;border-radius:12px;padding:18px 20px}#end h3{font:400 28px/1.15 "Young Serif",serif;overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-top:auto;padding-top:14px}
+.foot form{flex:0 1 380px}#left{font-size:17px}
+@media(max-width:560px){#openF{grid-template-columns:1fr 1fr}#openF label{grid-column:1/-1}#gifts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gift h3{font-size:18px;padding-inline:12px}.gift p{padding-inline:12px}}
+</style>
+<main id="board" hidden>
+  <div class="turn"><div><h2 id="who" aria-live="polite"></h2><p id="hint"></p></div><div class="acts" id="acts"></div></div>
+  <form id="openF" hidden><label for="gn">What was inside?<input type="text" id="gn" maxlength="40" autocomplete="off" aria-describedby="gnE"></label><button class="main">Save gift</button><button type="button" id="cancel">Cancel</button><p class="err" id="gnE" aria-live="polite" style="grid-column:1/-1;min-height:0"></p></form>
+  <div id="end" hidden></div>
+  <div id="gifts"></div>
+  <div class="foot"><p id="left"></p><form id="lateF"><label for="late">Someone arrived late?</label><div class="add"><input type="text" id="late" maxlength="24" autocomplete="off" aria-describedby="lateE"><button>Add</button></div><p class="err" id="lateE" aria-live="polite"></p></form><div class="acts"><button id="undo">Undo</button><button id="again">New game</button></div></div>
+</main>
+
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='santa-white-elephant';
+const fresh=()=>({phase:'lobby',view:'stage',players:[],drawn:[],gifts:[],cur:null,block:null,thefts:{},hist:[],back:true,final:true,room:null});
+// phases: lobby, draw (waiting for a name), turn (open or steal), final (first player's swap), done
+let S=fresh(),busy=false,api=false,armed=false,hitId=null;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.players))S={...S,...o}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const uid=()=>crypto.randomUUID?.()||String(Math.random()).slice(2);
+const name=id=>S.players.find(p=>p.id===id)?.name||'';
+const waiting=()=>S.players.filter(p=>!S.drawn.includes(p.id));
+const rand=n=>{const a=new Uint32Array(1),m=2**32-2**32%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(x,f,c)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+const PART=['phase','drawn','gifts','cur','block','thefts'];
+const mark=()=>{S.hist.push(JSON.stringify(Object.fromEntries(PART.map(k=>[k,S[k]]))));if(S.hist.length>80)S.hist.shift()};
+// ---- rules ----
+function addPlayer(n,errId){n=n.trim().replace(/\s+/g,' ');const e=$(errId);
+ if(!n){e.textContent='Type a name first.';return false}
+ if(S.players.some(p=>p.name.toLowerCase()===n.toLowerCase())){e.textContent=n+' is already playing. Add a last initial.';return false}
+ S.players.push({id:uid(),name:n});if(S.phase==='final'||S.phase==='done'){S.phase='draw';S.cur=null}
+ e.textContent='';render();return true}
+function nextStep(){S.cur=null;S.block=null;
+ if(waiting().length)S.phase='draw';
+ else if(S.final&&S.players.length>1&&S.gifts.some(canSwap)){S.phase='final';S.cur=S.drawn[0]}
+ else S.phase='done'}
+const canSwap=g=>g.steals<3&&g.owner!==S.drawn[0];
+const canSteal=g=>g.steals<3&&g.owner!==S.cur&&!(S.back&&S.block===g.id);
+function openGift(n){mark();S.gifts.push({id:uid(),name:n,owner:S.cur,steals:0});nextStep();bell(1);render()}
+function steal(id){const g=S.gifts.find(x=>x.id===id);if(!g)return;
+ if(S.phase==='final'){if(!canSwap(g))return;mark();const mine=S.gifts.find(x=>x.owner===S.cur);if(mine)mine.owner=g.owner;S.thefts[S.cur]=(S.thefts[S.cur]||0)+1;g.owner=S.cur;g.steals++;S.phase='done';S.cur=null}
+ else{if(S.phase!=='turn'||!canSteal(g))return;mark();const v=g.owner;S.thefts[S.cur]=(S.thefts[S.cur]||0)+1;g.owner=S.cur;g.steals++;S.block=g.id;S.cur=v}
+ $('openF').hidden=true;hitId=id;crack(g.steals);render()}
+function undo(){const h=S.hist.pop();if(!h||busy)return;Object.assign(S,JSON.parse(h));$('openF').hidden=true;S.view=S.phase==='draw'?'stage':'board';calm();render()}
+// ---- drawing ----
+const COL=[['#1d5a43','#e9c27e'],['#a91d2b','#f6ead2'],['#d9ab6c','#7d1420'],['#23456e','#e7dcc5'],['#f0e4cc','#a91d2b'],['#6d2f52','#e9c27e']];
+function box(i){const[a,b]=COL[i%6];return `<svg viewBox="0 0 220 150" aria-hidden="true"><rect width="220" height="150" fill="${b}" opacity=".16"/><path d="M42 66H178V150H42Z" fill="${a}"/><path d="M130 66H178V150H130Z" fill="#000" opacity=".14"/><path d="M34 48H186V70H34Z" fill="${a}"/><path d="M34 66H186V72H34Z" fill="#000" opacity=".25"/><path d="M98 48H122V150H98Z" fill="${b}"/><path d="M110 48C92 14 58 16 66 36C71 48 96 49 110 48C124 49 149 48 154 36C162 16 128 14 110 48Z" fill="${b}"/><path d="M110 48C98 30 78 26 78 35C78 43 98 47 110 48C122 47 142 43 142 35C142 26 122 30 110 48Z" fill="#000" opacity=".22"/><rect x="101" y="40" width="18" height="14" rx="4" fill="${b}"/></svg>`}
+const LOCK='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10.500" width="16" height="11" rx="2.500" fill="currentColor"/></svg>';
+function render(){save();
+ const lobby=S.phase==='lobby',stage=lobby||S.view==='stage';
+ $('stage').hidden=!stage;$('board').hidden=stage;$('lobby').hidden=!lobby;$('draw').hidden=lobby;$('stage').classList.toggle('lobbyOn',lobby);
+ if(lobby){$('cnt').textContent=S.players.length?S.players.length+(S.players.length===1?' player':' players')+' in the bag':'No players yet';
+  $('chips').replaceChildren(...S.players.map(p=>{const l=el('li','',p.name),b=btn('×',()=>kick(p));b.setAttribute('aria-label','Remove '+p.name);l.append(b);return l}));
+  $('rBack').checked=S.back;$('rFinal').checked=S.final;return}
+ $('toBoard').hidden=!S.gifts.length||S.phase!=='draw';
+ if(S.phase==='draw'&&!busy){$('call').textContent=S.drawn.length?"Who's next?":'Who goes first?';$('pick').textContent='Pick a name';$('pick').hidden=false}
+ // board
+ const n=name(S.cur),A=$('acts'),can=S.phase==='final'?canSwap:canSteal,any=S.gifts.some(can);A.replaceChildren();
+ if(S.phase==='turn'){$('who').textContent=n+"'s turn";$('hint').textContent=any?'Open a new gift, or choose one below to steal.':'Open a new gift.';A.append(btn('Open a new gift',()=>{$('openF').hidden=false;$('gn').value='';$('gnE').textContent='';$('gn').focus()},'main'))}
+ else if(S.phase==='final'){$('who').textContent=n+' gets one last swap';$('hint').textContent='Choose a gift below to swap for yours, or keep what you have.';A.append(btn('Keep my gift',()=>{mark();S.phase='done';S.cur=null;render()},'main'))}
+ else if(S.phase==='done'){$('who').textContent='That’s a wrap!';$('hint').textContent='Everyone takes home the gift next to their name.'}
+ else{$('who').textContent='The gifts so far';$('hint').textContent='Santa is ready to pick the next player.';A.append(btn('Next player',()=>{S.view='stage';calm();render()},'main'))}
+ const act=S.phase==='turn'||S.phase==='final';
+ $('gifts').replaceChildren(...S.gifts.map((g,i)=>{const ok=act&&can(g),c=el(ok?'button':'div','gift f'+g.steals+(g.id===hitId?' hit':''));c.innerHTML=box(i)+(g.steals>2?LOCK:'')+'<div class="frost"></div>';
+  c.append(el('h3','',g.name),el('p','',name(g.owner)),el('p','st',g.steals>2?'Frozen and locked':S.phase==='turn'&&S.back&&S.block===g.id?"Can't be taken back yet":g.steals===2?'Last steal!':g.steals?'Stolen once':'Not stolen yet'));
+  if(ok){c.type='button';c.onclick=()=>steal(g.id);c.setAttribute('aria-label',(S.phase==='final'?'Swap for ':'Steal ')+g.name+' from '+name(g.owner))}return c}));
+ hitId=null;
+ const E=$('end');E.hidden=S.phase!=='done';if(S.phase==='done'){const top=Math.max(0,...S.gifts.map(g=>g.steals)),th=Math.max(0,...Object.values(S.thefts)),card=(t,x,y)=>{const d=el('div');d.append(el('p','',t),el('h3','',x),el('p','',y));return d};
+  E.hidden=!top;E.replaceChildren(card('Most wanted gift',S.gifts.filter(g=>g.steals===top).map(g=>g.name).join(', '),'Stolen '+top+(top===1?' time':' times')),card('Biggest thief',Object.keys(S.thefts).filter(k=>S.thefts[k]===th).map(name).join(', '),th+(th===1?' steal':' steals')))}
+ const w=waiting().length;$('left').textContent=w?w+(w===1?' name':' names')+' left in the bag':'The bag is empty';
+ $('undo').hidden=!S.hist.length;$('again').textContent=armed?'Erase this game?':'New game'}
+// ---- Santa ----
+const st=$('stage').classList,calm=()=>{st.remove('dig','show')};
+let gust=0;
+function pick(){if(busy)return;
+ if(S.phase==='turn'){S.view='board';calm();render();scrollTo(0,0);return}
+ const w=waiting();if(!w.length)return;
+ const quick=matchMedia('(prefers-reduced-motion: reduce)').matches,p=w[rand(w.length)];
+ busy=true;calm();$('pick').hidden=true;$('toBoard').hidden=true;$('call').textContent='Santa is looking in his bag';
+ const ink=$('ink');ink.textContent=p.name;ink.style.fontSize=Math.min(5.6,30/Math.max(3,p.name.length))+'cqw';
+ const wait=ms=>new Promise(r=>setTimeout(r,quick?0:ms));
+ (async()=>{await wait(60);st.add('dig');rustle();await wait(2300);gust=1;await wait(330);st.add('show');await wait(900);
+  mark();S.drawn.push(p.id);S.cur=p.id;S.block=null;S.phase='turn';busy=false;bell(3);
+  $('call').textContent=p.name+(S.drawn.length===1?' goes first!':' goes next!');$('pick').textContent='Choose a gift';$('pick').hidden=false;save();$('pick').focus()})()}
+const cv=$('snow'),cx=cv.getContext('2d'),fl=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()**2,p:Math.random()*6}));let last=0;
+function snow(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!$('stage').hidden){const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);gust=Math.max(0,gust-dt*.75);const g=Math.sin(gust*3.14);
+ if(g>0){cx.fillStyle=`rgba(232,244,255,${g*.3})`;cx.fillRect(0,0,W,H)}
+ cx.fillStyle='#fff';for(const f of fl){f.y+=dt*(.05+f.z*.07+g*.35);f.x+=dt*(Math.sin(t/1400+f.p)*.012+g*1.3*f.z);if(f.y>1.02){f.y=-.02;f.x=Math.random()}if(f.x>1.03)f.x=-.03;cx.globalAlpha=.25+f.z*.5;cx.beginPath();cx.ellipse(f.x*W,f.y*H,(1+f.z*2.6)*(1+g*3),1+f.z*2.6,0,0,7);cx.fill()}cx.globalAlpha=1}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(snow)}
+requestAnimationFrame(snow);
+// ---- sound ----
+let ac;const audio=()=>{try{ac??=new AudioContext();ac.resume();return ac}catch{return null}};
+function noise(at,len,freq,vol){const a=audio();if(!a)return;const b=a.createBuffer(1,Math.max(1,a.sampleRate*len),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=vol;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+at)}
+function rustle(){for(let i=0;i<9;i++)noise(i*.25,.2,700+Math.random()*900,.22)}
+function crack(n){for(let i=0;i<4+n*4;i++)noise(Math.random()*.12*n,.05,2500+Math.random()*4000,.7)}
+function bell(n){const a=audio();if(!a)return;for(let i=0;i<n;i++)for(const[k,v]of[[1,.12],[2.76,.05]]){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.13;o.frequency.value=[1319,1568,2093][i%3]*k;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.2)}}
+// ---- phones joining by QR (only when the page runs on its own server) ----
+const call=(path,method='GET',body)=>fetch('api/'+path,{method,headers:{'content-type':'application/json',...(S.room?{'x-host-key':S.room.key}:{})},body:body&&JSON.stringify(body)});
+async function kick(p){if(p.remote&&S.room){try{const r=await call(`rooms/${S.room.code}/players/${p.id}`,'DELETE');if(!r.ok)throw 0}catch{$('nmE').textContent="Couldn't remove "+p.name+'. Check the connection and try again.';return}}S.players=S.players.filter(x=>x!==p&&x.id!==p.id);render()}
+async function openRoom(){try{const r=await call('info');api=r.ok&&(await r.json()).app==='santa'}catch{api=false}if(S.phase!=='lobby')return;if(!api){openPeer();return}
+ try{if(S.room){const r=await call('rooms/'+S.room.code);if(!r.ok)S.room=null}if(!S.room){const r=await call('rooms','POST',{});if(!r.ok)return;S.room=await r.json();S.players=S.players.filter(p=>!p.remote)}}catch{return}
+ save();showQR('join#'+S.room.code)}
+function showQR(path){const u=new URL(path,location.href).href,q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true,margin:0});$('url').textContent=u.replace(/^https?:\/\//,'');$('join').hidden=false}
+// On a static host such as GitHub Pages, phones connect straight to this page with WebRTC (PeerJS finds the two sides).
+let peer=null;const PEER=window.SANTA_PEER||{};
+function openPeer(){if(peer||!window.Peer||!/(^|\.)github\.io$|^localhost$/.test(location.hostname))return;
+ const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>abc[b%32]).join('');
+ const me=peer=new Peer('santa-elephant-'+code,PEER);
+ me.on('open',()=>{showQR('join.html#'+code)});
+ me.on('disconnected',()=>setTimeout(()=>{if(peer===me&&!me.destroyed)try{me.reconnect()}catch{}},2000));
+ me.on('error',e=>{if(!me.open&&['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)&&peer===me){$('join').hidden=true;peer=null;me.destroy();setTimeout(()=>{if(S.phase==='lobby')openPeer()},4000)}});
+ me.on('connection',c=>{let used=false;c.on('data',d=>{if(used)return;const n=typeof d?.name==='string'?d.name.trim().replace(/\s+/g,' '):'',no=x=>c.send({error:x});
+  if(!n||n.length>24)return no('Use a name with 1 to 24 letters.');
+  if(S.phase!=='lobby')return no('The game already started. Ask the host to add you.');
+  if(S.players.length>=60)return no('The bag is full.');
+  if(S.players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return no(n+' is already playing. Add your last initial.');
+  used=true;S.players.push({id:uid(),name:n});render();c.send({name:n})})})}
+setInterval(async()=>{if(!api||!S.room||S.phase!=='lobby')return;const code=S.room.code;try{const r=await call('rooms/'+code);if(!r.ok)return;const{players}=await r.json();if(S.phase!=='lobby'||S.room?.code!==code)return;
+ const next=[...S.players.filter(p=>!p.remote),...players.map(p=>({id:p.id,name:p.name,remote:true}))];if(JSON.stringify(next)!==JSON.stringify(S.players)){S.players=next;render()}}catch{}},2000);
+// ---- controls ----
+$('addF').onsubmit=async e=>{e.preventDefault();const v=$('nm').value;if(api&&S.room&&v.trim()){try{const r=await call(`rooms/${S.room.code}/players`,'POST',{name:v}),j=await r.json();$('nmE').textContent=r.ok?'':j.error;if(r.ok){if(!S.players.some(p=>p.id===j.id))S.players.push({id:j.id,name:j.name,remote:true});$('nm').value='';render()}}catch{$('nmE').textContent="Couldn't add that name. Check the connection and try again."}}else if(addPlayer(v,'nmE'))$('nm').value='';$('nm').focus()};
+$('nm').oninput=()=>$('nmE').textContent='';$('late').oninput=()=>$('lateE').textContent='';
+$('lateF').onsubmit=e=>{e.preventDefault();if(addPlayer($('late').value,'lateE'))$('late').value=''};
+$('rBack').onchange=e=>{S.back=e.target.checked;save()};$('rFinal').onchange=e=>{S.final=e.target.checked;save()};
+$('start').onclick=()=>{if(S.players.length<2){$('nmE').textContent='Add at least two players to start.';$('nm').focus();return}if(api&&S.room)call('rooms/'+S.room.code+'/close','POST',{}).catch(()=>{});audio();S.phase='draw';S.view='stage';calm();render();scrollTo(0,0)};
+$('pick').onclick=pick;$('toBoard').onclick=()=>{S.view='board';render()};
+$('openF').onsubmit=e=>{e.preventDefault();const v=$('gn').value.trim();if(!v){$('gnE').textContent='Type what the gift is first.';return}if(S.phase!=='turn')return;$('openF').hidden=true;openGift(v)};
+$('gn').oninput=()=>$('gnE').textContent='';$('cancel').onclick=()=>$('openF').hidden=true;$('undo').onclick=undo;
+$('again').onclick=()=>{if(!armed){armed=true;render();setTimeout(()=>{armed=false;render()},4000);return}armed=false;S=fresh();$('join').hidden=true;calm();render();if(api)openRoom();else if(peer?.open)$('join').hidden=false;else openPeer()};
+if(S.phase==='turn'||S.phase==='final'||S.phase==='done')S.view='board';
+render();openRoom();window.claude?.hot?.snapshot?.(()=>({}));
+}
+</script>
+</body></html>

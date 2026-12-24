@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join the white elephant</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#4d0914;color:#fdf1dc;font:18px/1.5 Figtree,system-ui,sans-serif}
+.pic{height:44vh;background:#070e18 url(santa1.jpg) 32% 20%/cover}
+main{padding:26px 22px;max-width:480px;margin:auto}
+h1{font:400 34px/1.1 "Young Serif",Georgia,serif;margin:0 0 18px;overflow-wrap:anywhere}
+input,button{display:block;width:100%;height:56px;border:0;border-radius:8px;font:700 20px Figtree,system-ui,sans-serif;padding:0 16px}
+input{background:#fdf1dc;color:#2c0a0f;font-weight:400;margin:6px 0 12px}button{background:#d9ab6c;color:#2c1503}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}#e{color:#ffc3b5;min-height:1.5em}
+</style></head><body><div class="pic" role="img" aria-label="Santa reaching into his sack"></div>
+<main><h1 id="h" aria-live="polite">Put your name in Santa's bag</h1>
+<form id="f"><label for="n">Your name</label><input id="n" maxlength="24" autocomplete="given-name" aria-describedby="e"><button id="b">Join</button><p id="e" aria-live="polite"></p></form></main>
+<script src="peerjs.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),code=location.hash.slice(1).toUpperCase(),K='santa-joined-'+code;
+const done=n=>{$('h').textContent=n+', you’re in the bag! Watch the TV.';$('f').hidden=true};
+let was=null;try{was=localStorage.getItem(K)}catch{}
+if(!/^[A-Z2-9]{5}([A-Z2-9]{3})?$/.test(code)){$('h').textContent='Scan the QR code on the TV to join';$('f').hidden=true}else if(was)done(was);
+const viaServer=async name=>(await fetch('api/rooms/'+code+'/players',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name})})).json();
+let peer=null,conn=null;
+const viaPeer=name=>new Promise((ok,bad)=>{const t=setTimeout(()=>fail(),15000),fail=()=>{clearTimeout(t);peer?.destroy();peer=conn=null;bad(Error('no connection'))},send=()=>{conn.off('data');conn.on('data',d=>{clearTimeout(t);ok(d||{})});conn.send({name})};
+ if(conn?.open)return send();peer?.destroy();peer=new Peer(window.SANTA_PEER||{});peer.on('error',fail);peer.on('open',()=>{conn=peer.connect('santa-elephant-'+code,{reliable:true});conn.on('open',send);conn.on('close',()=>{conn=null})})});
+$('n').oninput=()=>$('e').textContent='';
+$('f').onsubmit=async e=>{e.preventDefault();const name=$('n').value.trim();if(!name){$('e').textContent='Type your name first.';return}
+$('b').disabled=true;$('b').textContent='Joining';try{const j=await(code.length===8?viaPeer(name):viaServer(name));
+if(j.name){try{localStorage.setItem(K,j.name)}catch{}done(String(j.name))}else $('e').textContent=String(j.error)}catch{$('e').textContent="Couldn't connect to the TV. Try again, or ask the host to add you."}$('b').textContent='Join';$('b').disabled=false};
+}
+</script></body></html>
