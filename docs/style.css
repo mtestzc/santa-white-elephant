@@ -87,7 +87,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .g:focus-visible{outline-offset:-6px;border-radius:16px}
 .g img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s;pointer-events:none;-webkit-user-select:none;user-select:none}
 .g.flip img{transform:scaleX(-1)}
-.g::before{content:"";position:absolute;inset:8% 0 -4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,104,.62),transparent);opacity:0;transition:opacity .3s}
+.g::before{content:"";pointer-events:none;position:absolute;inset:8% 0 -4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,104,.62),transparent);opacity:0;transition:opacity .3s}
 .g .b,.g .c{opacity:0}.opened .b{opacity:1}.opened .a{opacity:0}
 @property --f{syntax:"<percentage>";inherits:true;initial-value:-30%}
 .g .c{--f:-30%;opacity:1;-webkit-mask:linear-gradient(to top,#000 var(--f),transparent calc(var(--f) + 26%));mask:linear-gradient(to top,#000 var(--f),transparent calc(var(--f) + 26%));transition:--f 1.1s .1s ease-out,opacity .35s}
@@ -114,16 +114,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 /* ---------- opening a gift ---------- */
 #unwrap{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;align-items:center;padding:18px;background:rgba(4,8,17,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:fadein .35s}
 @keyframes fadein{from{opacity:0}}
-#unwrap h2{align-self:end;font-size:clamp(34px,min(5.4vw,8.6vh),90px);text-align:center;margin-bottom:.55em}
+#unwrap h2{position:relative;z-index:2;align-self:end;font-size:clamp(34px,min(5.4vw,8.6vh),90px);text-align:center;margin-bottom:.55em}
 #big{position:relative;height:min(46vh,72vw);aspect-ratio:550/472}
 #big .g{height:100%;cursor:default}#big .g::before{inset:-28%;opacity:0}
-#rays{position:absolute;inset:-75%;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,205,128,.34) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 86%);mask:radial-gradient(closest-side,#000 18%,transparent 86%);animation:spin 38s linear infinite;transition:opacity .6s}
+#rays{pointer-events:none;position:absolute;inset:-75%;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,205,128,.34) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 86%);mask:radial-gradient(closest-side,#000 18%,transparent 86%);animation:spin 38s linear infinite;transition:opacity .6s}
 @keyframes spin{to{transform:rotate(1turn)}}
 .lit #rays,.lit #big .g::before{opacity:1}
 .quake{animation:quake .16s linear infinite}
 @keyframes quake{0%{transform:translate(-2%,1%) rotate(-2.4deg)}50%{transform:translate(2%,-1.5%) rotate(2.2deg)}100%{transform:translate(-1%,0) rotate(-1.2deg)}}
 .burst{animation:burst .6s cubic-bezier(.2,1.5,.4,1)}@keyframes burst{0%{transform:scale(1.02,.86)}45%{transform:scale(1.1,1.12)}}
-#gf{align-self:start;width:min(620px,94vw);margin-top:3.4vh;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#gf{position:relative;z-index:2;align-self:start;width:min(620px,94vw);margin-top:3.4vh;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 #gf #gn{flex:1 1 300px;height:64px;font-size:34px;text-align:center}#gf .btn{min-height:64px}#gf .err{flex-basis:100%;text-align:center}
 .quiet{min-height:48px;padding:0 18px;border:0;border-radius:10px;background:none;font:600 17px var(--ui)}.quiet:hover{background:rgba(246,232,203,.15)}
 
