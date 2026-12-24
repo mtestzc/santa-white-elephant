@@ -23,6 +23,7 @@
 </nav>
 
 <main id="lobby" class="screen">
+  <div id="ranks"></div>
   <h1>Santa's white elephant</h1>
   <div id="ways">
     <div id="join" hidden><div id="qr"></div></div>
@@ -36,13 +37,14 @@
 
 <section id="draw" class="screen"><h2 id="call" aria-live="polite"></h2><div id="drawSide"><div id="awards"></div><p id="left"></p><button id="pick" class="btn"></button></div></section>
 
-<section id="board" class="screen"><header id="head"><div><h2 id="who" aria-live="polite"></h2><p id="hint"></p></div><div id="cta"></div></header><div id="shelves"></div></section>
+<section id="board" class="screen"><header id="head"><div><h2 id="who" aria-live="polite"></h2><p id="hint"></p><div id="poll" hidden aria-live="polite"><span></span><span></span></div></div><div id="cta"></div></header><div id="shelves"></div></section>
 </div>
 
 <div id="unwrap" role="dialog" aria-modal="true" aria-labelledby="uw" hidden>
   <h2 id="uw"></h2><div id="big"><div id="rays"></div></div>
   <form id="gf"><input type="text" id="gn" maxlength="40" autocomplete="off" placeholder="Coffee mug, board game..." aria-labelledby="uw" aria-describedby="gnE" dir="auto"><button class="btn">Put it on the shelf</button><button type="button" class="quiet" id="cancel">Wrap it back up</button><p class="err" id="gnE" aria-live="polite"></p></form>
 </div>
+<div id="crowd" aria-hidden="true"></div>
 <div id="shout" aria-live="assertive"><b></b><span></span></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -51,7 +53,7 @@
   <label class="sw">If your gift is stolen, you open a new one<input type="checkbox" role="switch" id="rOpen"></label>
   <label class="sw" id="backRow">You can't steal the same gift straight back<input type="checkbox" role="switch" id="rBack"></label>
   <label class="sw">The first player gets one last swap at the end<input type="checkbox" role="switch" id="rFinal"></label>
-  <label class="sw">Phones can throw snowballs at the screen<input type="checkbox" role="switch" id="rBalls"></label>
+  <label class="sw">Phones can play along: snowballs, fireworks, bells and shouts<input type="checkbox" role="switch" id="rBalls"></label>
   <button class="btn" data-close>Done</button></dialog>
 <dialog id="lateD" aria-labelledby="lh"><h2 id="lh">Someone arrived late?</h2><form id="lateF"><label for="late">Their name goes in the sack, and one more gift goes on the shelf.</label><input type="text" id="late" maxlength="24" autocomplete="off" aria-describedby="lateE" dir="auto"><p class="err" id="lateE" aria-live="polite"></p><button class="btn">Add player</button><button type="button" class="quiet" data-close>Cancel</button></form></dialog>
 

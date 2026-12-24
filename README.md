@@ -12,7 +12,14 @@ A white elephant gift exchange game for the TV. Santa pulls each player's name f
 4. That player opens a wrapped gift or steals an open one. If your gift is stolen, you open a new one.
 5. Each steal freezes the gift a little more. After three it is locked in ice.
 
-Phones tell players when it is their turn or when their gift was stolen, and they can throw snowballs at the TV.
+## What phones can do
+
+* Flick a snowball to aim it at Santa: 3 points for his face, 5 for his pom pom. Hit him too often and he throws one back.
+* Launch fireworks, ring a bell (tap or shake), and shout a message onto the TV.
+* Guess who Santa picks next, and vote on whether the player should open or steal.
+* Play a whole turn: choose or steal a gift and write what was inside.
+
+On the TV itself, clicking anywhere that is not a button throws a snowball too.
 
 **Undo** takes back the last move. **Reset** starts a new game with the same players, or clears everything. The game is saved in the TV's browser, so a refresh does not lose it.
 
