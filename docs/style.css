@@ -150,7 +150,7 @@ dialog input[type=text]{width:100%;height:56px;margin-top:6px;padding:0 14px;bor
  #santa{--w:min(190vw,96vh);left:calc(50vw - .5*var(--w))}
  [data-view=draw] #santa,[data-view=finale] #santa{--w:min(204vw,128vh);left:calc(50vw - .52*var(--w))}
  [data-view=lobby] #santa{--w:max(112vw,62vh);left:calc(50vw - .5*var(--w))}
- #santa::after{content:"";inset:auto 0 -1px;height:46%;background:linear-gradient(transparent,var(--night));position:absolute}
+ #santa::after{content:"";inset:auto -12px -20px;height:calc(46% + 20px);background:linear-gradient(transparent,var(--night) 92%);position:absolute}
  [data-view=lobby] #veil{background:none}
  #lobby{left:0;right:0;overflow-y:auto;display:flex;flex-direction:column;padding:min(calc(max(112vw,62vh)*.5625 - 120px),29vh) 22px 22px;gap:18px}
  #lobby h1{font-size:clamp(44px,12.4vw,96px)}
