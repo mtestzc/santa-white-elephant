@@ -33,6 +33,8 @@ Before every pick there is a 20 second round. Santa counts 5, 4, 3, 2, 1 out lou
 
 ## Sound
 
+"We Wish You a Merry Christmas" (traditional) plays softly between rounds. The note icon at the top turns it off.
+
 Every sound is made in the browser by `fx.js` (and a small set in `join.html` for the phones), so there are no sound files to load. Browsers stay silent until the first click on the page.
 * No phone? Click your name on the TV, then click the targets. The round can be skipped, ended early, or turned off in the house rules.
 
