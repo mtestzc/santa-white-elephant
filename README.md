@@ -35,7 +35,7 @@ Before every pick there is a 20 second round. Santa counts 5, 4, 3, 2, 1 out lou
 
 "We Wish You a Merry Christmas" (traditional) plays softly between rounds. The note icon at the top turns it off.
 
-Every sound is made in the browser by `fx.js` (and a small set in `join.html` for the phones), so there are no sound files to load. Browsers stay silent until the first click on the page.
+Santa's laugh is a real recording made deeper: "Male Laughter" by Eneasz on Freesound, public domain (CC0). The device's own voice says the name after it. Almost every other sound is made in the browser by `fx.js` (and a small set in `join.html` for the phones). Browsers stay silent until the first click on the page.
 * No phone? Click your name on the TV, then click the targets. The round can be skipped, ended early, or turned off in the house rules.
 
 `range.js` holds the targets and is shared by the TV and the phones, `round.js` draws the round, and `app.js` keeps the score and does the weighted pick (`drawOne`).

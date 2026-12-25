@@ -121,16 +121,23 @@ const zap=()=>{tone(0,300,.2,.16,'sawtooth',1500);noise(0,.22,600,4200,.35,'band
 const crash=(vol=.32)=>{noise(0,1.3,7500,5200,vol,'highpass');noise(0,.3,3000,1800,vol*.7,'bandpass',.6)};
 const click=()=>{tone(0,900,.05,.13,'triangle',520);noise(0,.03,3200,1800,.16)};
 const combo=c=>[0,.07].forEach((t,i)=>bell(t,SCALE[Math.min(8,c)]*(i?1.5:1),.075));
-// Santa laughs and says the name out loud, with the device's own voice when it has one
-let voice;let persian;const voices=()=>{try{const all=speechSynthesis.getVoices(),v=all.filter(x=>/^en/i.test(x.lang));voice=v.find(x=>/daniel|male|david|guy|arthur|george|fred|alex|mark/i.test(x.name)&&!/female/i.test(x.name))||v[0];persian=all.find(x=>/^fa/i.test(x.lang))}catch{}};try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch{}
-function haha(who){if(!on)return;duck(2.6);const fa=/[\u0600-\u06ff]/.test(who||''),v=fa?persian:voice;if(v)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((fa?'ها، ها، ها! ':'Ha, ha, ha! ')+(who?who+'!':''));u.voice=v;u.lang=v.lang;u.pitch=.35;u.rate=.92;speechSynthesis.speak(u);return}catch{}hahaha()}
+// Santa laughs, then says the name out loud. The laugh is a real recording. Names can be anything, so the device's own voice says them
+let voice,persian,laughter=null,callAt;
+const human=v=>(/natural|neural|premium|enhanced|siri/i.test(v.name)?4:0)+(/daniel|\bmale|uk english male|david|guy|arthur|george|fred|alex|mark|ryan|christopher|eric|roger|aaron/i.test(v.name)&&!/female/i.test(v.name)?6:0)+(/google/i.test(v.name)?1:0)-(/fred|albert|zarvox|whisper|bells|boing|bubbles|cellos|organ|trinoids|jester|superstar|wobble|bad news|good news|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?5:0);
+const voices=()=>{try{const all=speechSynthesis.getVoices();voice=all.filter(x=>/^en/i.test(x.lang)).sort((x,y)=>human(y)-human(x))[0];persian=all.find(x=>/^fa/i.test(x.lang))}catch{}};try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch{}
+async function getLaugh(){if(laughter)return laughter;const a=au();if(!a)return null;const b=atob(LAUGH),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return laughter=await a.decodeAudioData(u.buffer)}
+const early=setInterval(()=>{if(ac?.state==='running'){clearInterval(early);getLaugh().catch(()=>{})}},500);
+function call(who){if(!on||!who)return;const v=/[\u0600-\u06ff]/.test(who)?persian:voice;if(v)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(who+'!');u.voice=v;u.lang=v.lang;u.pitch=.7;u.rate=.95;speechSynthesis.speak(u)}catch{}}
+async function haha(who){if(!on)return;duck(3.2);let len=1.3;try{const b=await getLaugh(),a=au();if(!b||!a)throw 0;const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=.97+R()*.06;g.gain.value=.85;s.connect(g).connect(bus(a));s.start();len=2.05;
+  if(band){const t=a.currentTime;band.gain.setTargetAtTime(.35,t,.08);band.gain.setTargetAtTime(1,t+3,.4)}}catch{hahaha()}
+ clearTimeout(callAt);callAt=setTimeout(()=>call(who),len*1000)}
 // the spoken countdown
 const said={};async function learn(n){const a=au();if(!a||said[n])return said[n];const b=atob(VOICE[LANG][n]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return said[n]=a.decodeAudioData(u.buffer)}
 const prepare=()=>{for(const n of[5,4,3,2,1])learn(n)?.catch?.(()=>{})};
 async function count(n){try{const b=await learn(n),a=au();if(!b||!a)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=.95;s.connect(g).connect(bus(a));s.start()}catch{}}
 return{music(v){if(bgOn!==v){bgOn=v;pump()}},get playing(){return!!bg},reconnect,prepare,count,money,cash,clear(){splats.length=0},hahaha,oof,sleigh,claps,cheer,fanfare,trombone,zap,crash,click,combo,haha,post,dust,hush,jingle:len=>tune(JINGLE,.235,len,.075,JBASS),carol:len=>tune(BELLS,.27,len,.085),tick:hi=>tone(0,hi?1568:1047,.13,.16,'triangle'),glass(){for(let i=0;i<6;i++)tone(R()*.09,2400+R()*3600,.12+R()*.16,.045);noise(0,.13,5200,3200,.22,'highpass')},crunch(){noise(0,.09,1700,500,.4,'lowpass');noise(.05,.08,1200,400,.28,'lowpass')},ding(){bell(0,1319,.12);bell(.05,1760,.06)},twinkle(){[1568,2093,2637,3136].forEach((f,i)=>bell(i*.045,f,.06))},bad(){wah(0,185,.24);wah(.22,139,.42,.9);noise(0,.2,500,120,.3,'lowpass')},horn(){brass(0,392,.16,.09);brass(.18,392,.16,.09);[523,659,784].forEach(f=>brass(.36,f,.65,.06));sleigh(6,.1)},over(){[784,659,523,392].forEach((f,i)=>bell(i*.13,f,.1))},
  firework,ring,hoho,yay(){[784,988,1175].forEach((f,i)=>bell(i*.06,f,.07))},still,confetti,powder,slips,sparks,ball,splat,gust:()=>{gust=1;noise(0,1.1,300,1500,.35,'bandpass',.6)},
- thump,whoosh,wake:au,set sound(v){on=v;if(!v){hush();quiet();try{speechSynthesis.cancel()}catch{}ac?.suspend()}},
+ thump,whoosh,wake:au,set sound(v){on=v;if(!v){hush();quiet();clearTimeout(callAt);try{speechSynthesis.cancel()}catch{}ac?.suspend()}},
  rustle(){for(let i=0;i<10;i++)noise(i*.24+R()*.06,.2,600+R()*900,900,.24)},
  drum(){for(let i=0;i<52;i++)noise(i*.052,.07,190,120,.12+i*.007,'lowpass')},
  paper(){noise(0,.12,2600,1400,.2);noise(.09,.1,1900,900,.14)},

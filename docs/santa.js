@@ -48,7 +48,7 @@ function pose(T){const t=T-t0,P={},d=T-digAt;
  P.mb=u>8?1:sm(.02,.98,u);P.mh=u>8?1:sm(.16,1.2,u);P.ms=u>8?1:sm(.04,.7,u);
  P.swing=u>8?0:(1-sm(.3,1.02,u));P.card=u>8?0:u>1?.07*Math.exp(-3.2*(u-1))*Math.sin(10*(u-1)):0;P.sway=u>1?.008*Math.sin(T*1.15)+.005*Math.sin(T*2.1):0;
  // laughing shakes his belly and shoulders, a snowball knocks him back
- const l=T-laughAt,ha=l>0&&l<1.7?Math.sin(PI*cl(l/1.7))**.6:0,hb=Math.abs(Math.sin(l*2*PI*1.47));P.ha=ha*hb;P.lean-=ha*.012;P.head-=ha*(.02+.014*hb);P.nod-=ha*(5+7*hb);P.pom+=ha*.09*Math.sin(l*9.2);
+ const l=T-laughAt,ha=l>0&&l<2.3?Math.sin(PI*cl(l/2.3))**.6:0,hb=Math.abs(Math.sin((l-.03)*2*PI*1.53));P.ha=ha*hb;P.lean-=ha*.012;P.head-=ha*(.02+.014*hb);P.nod-=ha*(5+7*hb);P.pom+=ha*.09*Math.sin(l*9.2);
  P.kick=0;P.wince=0;for(const k of kicks){const d2=T-k.t;if(d2<0||d2>1.4)continue;const e=Math.exp(-4.2*d2)*Math.cos(d2*11)*sm(0,.05,d2);P.head+=k.p*.125*k.d*e;P.nod+=k.p*-13*e*(k.d<0?.6:1);P.lean+=k.p*.016*k.d*e;P.pom+=k.p*.42*k.d*Math.exp(-2.6*d2)*Math.sin(d2*12);P.wince=Math.max(P.wince,k.p>.8?sm(0,.06,d2)*(1-sm(.42,.62,d2)):0)}
  // blinking, once he looks up
  const q=(T+.6)%3.9;P.lid=P.mh>.98?Math.max(P.wince,ha>.4?.62:0,sm(0,.07,q)*(1-sm(.1,.22,q))):0;P.lid1=P.mh<.02?Math.max(P.wince,sm(0,.07,q)*(1-sm(.1,.22,q))):0;
