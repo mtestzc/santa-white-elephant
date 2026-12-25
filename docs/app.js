@@ -259,7 +259,9 @@ function struck(x,y,p){const t=Date.now();recent=recent.filter(q=>t-q.t<14000);
 let faces=0;
 function faced(p){const t=Date.now();faces++;if(faces<3||t-lastBack<7000||t-lastStorm<3500||(busy&&!Round.live)||(Round.on&&Round.time>Range.LEN-4)||paused()||!onSanta())return;lastBack=t;faces=0;recent=[];setTimeout(()=>strikeBack(p),450)}
 function strikeBack(p){if((busy&&!Round.live)||paused()||!onSanta())return;Santa.laugh();FX.haha(p?.name);const r=$('santa').getBoundingClientRect(),up=document.body.dataset.view==='finale',m=Math.min(innerWidth,innerHeight);
- setTimeout(()=>FX.ball({x0:r.left+r.width*(up?.75:.66),y0:r.top+r.height*(up?.34:.62),x1:innerWidth*(Round.on?.3+Math.random()*.4:S.phase==='lobby'?.42:.5),y1:innerHeight*.46,r0:9,r1:m*(Round.on?.2:.27),d:.62,stick:true,life:Round.on?2.4:4.2,who:T('Ha ha ha!')+(p?'\n'+p.name:''),done:()=>{play($('app'),'jolt',500);FX.crash(.2);if(p)tell(p.id,{back:1})}}),650)}
+ setTimeout(()=>FX.ball({x0:r.left+r.width*(up?.75:.66),y0:r.top+r.height*(up?.34:.62),x1:innerWidth*(Round.on?.3+Math.random()*.4:S.phase==='lobby'?.42:.5),y1:innerHeight*.46,r0:9,r1:m*(Round.on?.2:.27),d:.62,stick:true,life:Round.on?2.4:4.2,who:T('Ha ha ha!')+(p?'\n'+p.name:''),done:()=>{play($('app'),'jolt',500);FX.crash(.2)}}),650);
+ // the same ball flies at the phone of the one who threw last, and at nobody else's
+ if(p)tell(p.id,{back:1})}
 function ranks(){const e=$('ranks'),top=Object.entries(S.score).filter(([i])=>name(i)).sort((a,b)=>b[1]-a[1]).slice(0,3);e.replaceChildren(...(top.length?[el('b','',T('Snowball practice')),...top.map(([i,n])=>{const d=el('span','',name(i));d.dir='auto';d.append(el('i','',N(n)));return d})]:[el('span','tip',T('Click Santa or the ornaments.'))]))}
 // bribes from the phones, shown on the TV
 const canTip=p=>S.balls&&S.bribe&&(S.phase==='lobby'||(S.phase==='draw'&&waiting().length>1&&waiting().includes(p)));
