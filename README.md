@@ -33,9 +33,15 @@ Before every pick there is a 20 second round. Santa counts 5, 4, 3, 2, 1 out lou
 
 ## Sound
 
-"We Wish You a Merry Christmas" (traditional) plays softly between rounds. The note icon at the top turns it off.
+The music and the sounds are real recordings, kept in `docs/a`.
 
-Santa's laugh is a real recording made deeper: "Male Laughter" by Eneasz on Freesound, public domain (CC0). The device's own voice says the name after it. Almost every other sound is made in the browser by `fx.js` (and a small set in `join.html` for the phones). Browsers stay silent until the first click on the page.
+* **Songs:** "We Wish You a Merry Christmas" (traditional) plays softly between rounds, "Jingle Bells" (James Pierpont, 1857) during a snowball round, and "Carol of the Bells" (Mykola Leontovych) while Santa digs in the sack. All were arranged for this game and played with recorded instruments from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) and the [Versilian Community Sample Library](https://github.com/sgossner/VCSL), both public domain (CC0). The note icon at the top turns the music off.
+* **Santa's laugh:** "Male Laughter" by Eneasz on Freesound, public domain (CC0), made deeper.
+* **Santa's words:** the countdown and the names come from the Kokoro voice model (Apache 2.0). `docs/n` holds a general list of common first names. The device's own voice says any other name.
+* **Snow, fireworks, applause and glass:** public domain (CC0) recordings from Freesound, taken from the ESC-50 collection: lwdickens, soundmary, daveincamas, snakebarney, AlaskaRobotics, C_Rogers and klangfabrik.
+* **Coins, paper, cloth and whooshes:** public domain (CC0) packs by Kenney, Ben Burnes and others, from the [CC0 Public Domain Sounds](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds) collection.
+
+`fx.js` plays them on the TV and `join.html` on the phones. If a recording has not arrived yet, a simple tone made in the browser takes its place. Browsers stay silent until the first click on the page.
 * No phone? Click your name on the TV, then click the targets. The round can be skipped, ended early, or turned off in the house rules.
 
 `range.js` holds the targets and is shared by the TV and the phones, `round.js` draws the round, and `app.js` keeps the score and does the weighted pick (`drawOne`).
