@@ -49,7 +49,7 @@ function render(){save();
  document.body.dataset.view=v;shown=v;
  Round.practice(v==='lobby'&&S.balls);if(v==='lobby')lobby();else if(v==='board')board(changed);else stage(changed);
  $('undo').hidden=!S.hist.length;$('lateB').hidden=v==='lobby';$('rulesB').hidden=v!=='lobby'&&!(v==='draw'&&(S.phase==='draw'||S.phase==='play'));$('justPlay').hidden=!S.balls||FX.still();
- $('waves').style.display=S.sound?'':'none';$('mute').style.display=S.sound?'none':'';$('soundB').setAttribute('aria-pressed',S.sound);sync();showTip()}
+ $('offT').hidden=S.sound;if(!S.sound)$('quietT').hidden=true;$('waves').style.display=S.sound?'':'none';$('mute').style.display=S.sound?'none':'';$('soundB').setAttribute('aria-pressed',S.sound);sync();showTip()}
 const slips=new Map();
 function fitSlips(){const b=$('slips'),n=Math.max(6,S.players.length),tall=b.clientHeight||240;b.style.setProperty('--fs',Math.round(Math.max(18,Math.min(26+innerWidth*.012,Math.sqrt(b.clientWidth*Math.max(200,innerWidth<=860?320:tall)/(n*13.5)))))+'px')}
 function lobby(){const n=S.players.length;ranks();st.remove('dig','show');Santa.rest();
@@ -307,6 +307,8 @@ $('lateB').onclick=()=>{$('late').value='';$('lateE').textContent='';$('lateD').
 const rules={rOpen:'open',rBack:'back',rFinal:'final',rBalls:'balls',rGame:'game',rBribe:'bribe',rMirror:'mirror'},syncRules=()=>{for(const k in rules)$(k).checked=S[rules[k]];$('backRow').hidden=S.open;$('gameRow').hidden=$('bribeRow').hidden=!S.balls;$('mirrorRow').hidden=!S.balls||!S.game};
 for(const k in rules)$(k).onchange=e=>{S[rules[k]]=e.target.checked;save();syncRules()};$('langB').onclick=()=>{try{localStorage.setItem('santa-lang',FARSI?'en':'fa')}catch{}location.href=location.pathname+'?lang='+(FARSI?'en':'fa')};$('rulesB').onclick=()=>{syncRules();$('rulesD').showModal()};
 $('soundB').onclick=()=>{S.sound=!S.sound;FX.sound=S.sound;render();if(S.sound)FX.reveal()};
+// browsers keep a page silent until the first click, so say so instead of just being quiet
+const loud=()=>{$('quietT').hidden=true};if(S.sound&&navigator.userActivation?.hasBeenActive===false)$('quietT').hidden=false;for(const t of['click','keydown','touchend'])addEventListener(t,()=>{loud();FX.wake()},{capture:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)FX.wake()});
 $('fullB').hidden=!document.documentElement.requestFullscreen;$('fullB').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})};
 function askReset(){if(busy)return;const n=S.players.length;$('rp').textContent=T(S.phase==='lobby'?'This takes every name out of the sack.':'This clears every gift and every steal. You can’t undo it.');$('rSame').hidden=S.phase==='lobby'||!n;$('resetD').showModal()}
 function restart(keep){halt++;Round.stop();FX.hush();document.body.classList.remove('round');$('intro').hidden=true;$('last').textContent='';for(const c of cards.values())c.remove();cards.clear();const{open,back,final,balls,sound,code,game,bribe,mirror}=S,players=keep?S.players.map(p=>({id:p.id,name:p.name,from:p.from})):[];if(!keep){for(const p of S.players)tell(p.id,{reset:1});phones.clear();sent.clear()}
