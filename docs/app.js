@@ -161,15 +161,16 @@ let peer=null,tries=0;const phones=new Map(S.players.filter(p=>p.from).map(p=>[p
 const lines=new Map(),sent=new Map();
 const send=(to,md)=>{const l=lines.get(to);if(l?.open){l.send(md);return}if(!peer?.open)return;const r=peer.connect(to,{metadata:md});setTimeout(()=>r?.close(),7000)},tell=(id,md)=>{const p=phones.get(id);if(p)send(p,md)};
 // what one phone needs to know to draw its screen
-function news(p){const turn=S.cur===p.id&&(S.phase==='turn'||S.phase==='final'),g=S.gifts.find(x=>x.owner===p.id),s={ph:S.phase,turn,gift:g?.name||null,cur:name(S.cur),fun:!S.balls?0:paused()?1:2,pts:S.score[p.id]||0,bg:document.body.dataset.view==='lobby'?'l':document.body.dataset.view==='board'?'b':'d',ar:+(innerWidth/innerHeight).toFixed(2),col:colorOf(p),tip:canTip(p)};
+function news(p){const turn=S.cur===p.id&&(S.phase==='turn'||S.phase==='final'),g=S.gifts.find(x=>x.owner===p.id),s={v:VER,ph:S.phase,turn,gift:g?.name||null,cur:name(S.cur),fun:!S.balls?0:paused()?1:2,pts:S.score[p.id]||0,bg:document.body.dataset.view==='lobby'?'l':document.body.dataset.view==='board'?'b':'d',ar:+(innerWidth/innerHeight).toFixed(2),col:colorOf(p),tip:canTip(p)};
  if(S.phase==='draw'&&gaming()){if(waiting().includes(p)){if(waiting().length>1){s.slips=slipsOf(p.id);s.pct=pct(p.id);s.luck=S.luck[p.id]||0}}else if(waiting().length>1){s.pals=waiting().map(q=>[q.id,q.name]);s.pal=palOf(p)?.id||null}}
+ if(S.phase==='lobby'&&S.mirror&&S.balls&&lines.get(phones.get(p.id))?.open){const T=Round.lobby;if(T.length){const r=$('santa').getBoundingClientRect();s.pr={T,r:[(r.left+r.width*.06)/innerWidth,(r.top+r.height*.04)/innerHeight,r.width*.44/innerWidth,r.height*.78/innerHeight].map(x=>+x.toFixed(4))}}}
  if(Round.on){s.rd={i:S.rnd%Range.ROUNDS.length,seed:seed,lv:S.rnd,n:crew(),got:got[p.id]||0,m:S.mirror?1:0,f:S.phase==='play'?1:0,tot:S.score[p.id]||0,pl:[1+Object.values(got).filter(v=>v>(got[p.id]||0)).length,phones.size]};if(S.mirror||!lines.get(phones.get(p.id))?.open)s.rd.gone=Round.gone;return s}
  if(turn){const fin=S.phase==='final';s.fin=fin;s.ask=asking;if(mustOpen()){const b=S.gifts.find(x=>x.id===S.block);s.lost=[b?.name,name(b?.owner)]}
   const n=Math.max(S.players.length,...S.gifts.map(x=>x.slot+1));s.free=fin?[]:Array.from({length:n},(_,i)=>i).filter(i=>!S.gifts.some(x=>x.slot===i));s.take=S.gifts.filter(fin?canSwap:canSteal).map(x=>[x.slot,x.name,name(x.owner),x.steals])}
  else if(S.phase==='turn'&&!mustOpen()&&S.gifts.some(canSteal))s.vote=S.votes[p.id]||1;
  else if(S.phase==='draw'&&waiting().length>1){if(!gaming()||S.played){s.who=waiting().map(q=>[q.id,q.name,gaming()?pct(q.id):null]);s.bet=S.guess[p.id]||null}}
  return s}
-let syncT=0;function sync(){if(syncT)return;syncT=setTimeout(()=>{syncT=0;for(const p of S.players){const to=phones.get(p.id);if(!to)continue;const s=news(p),j=JSON.stringify(s);if(sent.get(to)===j)continue;if(s.rd){if(!lines.get(to)?.open&&Round.live&&Date.now()-(slow.get(to)||0)<1600){setTimeout(sync,900);continue}slow.set(to,Date.now());s.rd.t=Round.time;s.rd.ar=+(innerWidth/innerHeight).toFixed(3)}sent.set(to,j);send(to,{s})}},160)}
+let syncT=0;function sync(){if(syncT)return;syncT=setTimeout(()=>{syncT=0;for(const p of S.players){const to=phones.get(p.id);if(!to)continue;const s=news(p),j=JSON.stringify(s);if(sent.get(to)===j)continue;if(s.rd){if(!lines.get(to)?.open&&Round.live&&Date.now()-(slow.get(to)||0)<1600){setTimeout(sync,900);continue}slow.set(to,Date.now());s.rd.t=Round.time;s.rd.ar=+(innerWidth/innerHeight).toFixed(3)}if(s.pr)s.pr.t=Round.time;sent.set(to,j);send(to,{s})}},160)}
 const slow=new Map();
 const SHOUTS=['Steal it!','Don’t do it!','Ho ho ho!','Nooo!','So lucky!','Hurry up!'],pace=new Map();
 const num=(v,d)=>typeof v==='number'&&isFinite(v)?Math.min(1,Math.max(0,v)):d;
@@ -208,6 +209,7 @@ function smash(h){if(h.k==='red'||h.k==='green'){FX.glass();FX.sparks(h.x,h.y,16
 let seed=0,got={},streak={},once={},cards=new Map(),solo=null;
 const crew=()=>Math.max(2,S.players.filter(p=>phones.has(p.id)).length);
 const palOf=p=>{const q=S.pal[p.id];return waiting().find(x=>x.id===q)};
+Round.changed=()=>{if(S.phase==='lobby')sync()};
 // every throw that lands goes to the phones straight away, so their picture stays the same as the TV's
 let news10=[],newsT=0;
 function relay(x,y,p,h){if(!S.mirror)return;news10.push([+(x/innerWidth).toFixed(3),+(y/innerHeight).toFixed(3),p?colorOf(p):'#fff',h?.id??-1,h?.n||0,p?.id||'']);if(!newsT)newsT=setTimeout(()=>{newsT=0;const z=news10;news10=[];for(const l of lines.values())if(l.open)try{l.send({z})}catch{}},70)}
@@ -277,7 +279,7 @@ addEventListener('pointerdown',e=>{if(e.button||unwrapping!=null||document.query
 function openPeer(){if(peer||!window.Peer||!/(^|\.)github\.io$|^localhost$/.test(location.hostname))return;
  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';S.code??=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>abc[b%32]).join('');save();
  const me=peer=new Peer('santa-elephant-'+S.code,window.SANTA_PEER||{});
- me.on('open',()=>{tries=0;showQR('join.html'+(FARSI?'?lang=fa':'')+'#'+S.code)});
+ me.on('open',()=>{tries=0;showQR('join.html?v='+VER+(FARSI?'&lang=fa':'')+'#'+S.code)});
  me.on('disconnected',()=>setTimeout(()=>{if(peer===me&&!me.destroyed)try{me.reconnect()}catch{}},2000));
  me.on('error',e=>{if(peer!==me||me.open||e.type==='peer-unavailable')return;peer=null;me.destroy();if(e.type==='unavailable-id'&&++tries>6){S.code=null;tries=0}setTimeout(openPeer,3500)});
  me.on('connection',c=>{const md=c.metadata||{},from=c.peer,no=x=>send(from,{error:x});

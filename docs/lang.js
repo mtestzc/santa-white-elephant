@@ -1,6 +1,10 @@
 // The site is in English. Farsi is one button away in the house rules (or with ?lang=fa).
 // T looks a sentence up, puts names and numbers in, and keeps every name in its own direction, so Latin names don't scramble a Farsi sentence.
 const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('santa-lang')}catch{}return l==='fa'?'fa':'en'})(),FARSI=LANG==='fa';
+// Browsers and GitHub keep old copies of a page for a while. Every page asks for the newest version number when it opens, and reloads itself once if it is behind
+const VER=40;
+function update(n){n=Number(n);const q=new URLSearchParams(location.search);if(!(n>VER)||q.get('v')===String(n))return false;q.set('v',n);location.replace(location.pathname+'?'+q+location.hash);return true}
+if(location.protocol.startsWith('http'))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():0).then(t=>/^\d+\s*$/.test(t)&&update(t)).catch(()=>{});
 document.documentElement.lang=LANG;document.documentElement.dir=FARSI?'rtl':'ltr';
 const iso=x=>FARSI?'\u2068'+x+'\u2069':String(x);
 const N=x=>FARSI?String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.','٫'):String(x);

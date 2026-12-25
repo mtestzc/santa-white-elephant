@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Join the white elephant</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gloock&family=Instrument+Sans:wght@500;600;700&family=Lalezar&family=Playpen+Sans+Arabic:wght@700&family=Vazirmatn:wght@500;600;700&display=swap">
-<script src="lang.js?v=39"></script>
+<script src="lang.js?v=40"></script>
 <style>
 :root{color-scheme:dark;--night:#060c17;--paper:#f6e8cb;--ink:#2b1310;--velvet:#a5121f;--ember:#ffc477;--show:Gloock,Lalezar,Georgia,serif;--hand:Caveat,"Playpen Sans Arabic","Segoe Print",cursive;--ui:"Instrument Sans",Vazirmatn,system-ui,sans-serif}
 :lang(fa){--show:Lalezar,Tahoma,serif;--hand:Caveat,"Playpen Sans Arabic",Tahoma,cursive;--ui:Vazirmatn,Tahoma,sans-serif}:lang(fa) h1{line-height:1.2!important}:lang(fa) :is(.names button,#words button,#worth div){line-height:1.35}:lang(fa) .names button{font-size:23px}:lang(fa) #words button{font-size:20px}:lang(fa) input{font-size:30px}:lang(fa) input:placeholder-shown{direction:rtl;unicode-bidi:isolate}:lang(fa) :is(#got p,.plus,#words button,#worth div,#pts){font-family:"Playpen Sans Arabic",Caveat,Tahoma,cursive}:lang(fa) .gifts small{font-size:18px;line-height:1.4}
@@ -71,7 +71,7 @@ body.cold .pic{filter:saturate(.45) brightness(.8)}
  <div class="toys"><button id="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12v9M12 12 7 7M12 12l5-5M12 12H5M12 12h7M12 12V4M9.500 15.500l-2 2M14.500 15.500l2 2"/></svg>Firework</button><button id="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a5 5 0 0 0-5 5c0 5-2 6-2 7h14c0-1-2-2-2-7a5 5 0 0 0-5-5zM12 4V2.500M10 19.500a2 2 0 0 0 4 0"/></svg>Bell</button><button id="shout" aria-expanded="false" aria-controls="words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Shout</button><button id="bribe" aria-expanded="false" aria-controls="pay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500h18v11H3zM6 9.500v5M18 9.500v5"/><circle cx="12" cy="12" r="2.600"/></svg>Bribe</button></div>
  <div id="pay" hidden><p id="payT" aria-live="polite">Pay $10 or more to raise your chance.</p><div class="sum"></div><form novalidate><input id="payN" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Other amount" aria-label="Other amount"><button>Pay</button></form></div>
  <p id="tip"></p></div></main>
-<script src="peerjs.min.js?v=39"></script><script src="range.js?v=39"></script>
+<script src="peerjs.min.js?v=40"></script><script src="range.js?v=40"></script>
 <script>
 {
 translatePage();handReady();
@@ -89,8 +89,8 @@ function news(d){if(!d||typeof d!=='object')return;
  if(d.z){seen(d.z);return}
  if(d.back){hitBack();return}
  if(d.reset){endRd();keep(null);was={};shown='';document.body.className='';$('h').textContent=T("Put your name in Santa's sack");$('p').textContent='';$('f').hidden=false;$('yard').hidden=true;$('pts').hidden=true;$('panel').replaceChildren();$('n').value='';return}
- const s=d.s;if(!s||!me)return;
- if(s.col)$('pad').style.setProperty('--me',s.col);if(s.rd){round(s);was=s;return}endRd();$('pad').dataset.bg=s.bg||'d';$('pad').style.setProperty('--ar',s.bg==='l'?1:s.ar||1.78);
+ const s=d.s;if(!s||!me)return;if(update(s.v))return;
+ if(s.col)$('pad').style.setProperty('--me',s.col);if(s.rd){round(s);was=s;return}endRd();practice(s.pr);$('pad').dataset.bg=s.bg||'d';$('pad').style.setProperty('--ar',s.bg==='l'?1:s.ar||1.78);
  if(s.turn){if(s.ask)head(T('What did you get?'),T('Unwrap it, then write it here.'),'turn');else if(s.lost)head(T('Your gift was stolen!'),T('{1} took “{0}”. Choose another one.',s.lost[0]||'',s.lost[1]||''),'turn');else if(s.fin)head(T('One last swap!'),T('Trade your “{0}” for another gift, or keep it.',s.gift),'turn');else head(T("It's your turn!"),T(s.take.length?'Open a gift, or steal one.':'Choose a gift to open.'),'turn');if(!was.turn){buzz(s.lost?[500]:[200,90,200,90,400]);snd[s.lost?'lost':'turn']()}}
  else if(s.ph==='done'&&s.gift)head(T('“{0}” is yours!',s.gift),T('Merry Christmas! Send up some fireworks.'));
  else if(s.gift)head(T('You have “{0}”',s.gift),s.fun===1&&s.cur?T('{0} is choosing now. Guard your gift!',s.cur):T('Guard it. Someone might steal it.'));
@@ -162,12 +162,16 @@ pad.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],Arro
 function plus(t,bad){const e=el('div','plus'+(bad?' bad':''),t);e.style.left=Math.max(.32,Math.min(.68,ax))*100+'%';e.style.top=Math.max(.3,ay)*100+'%';pad.append(e);setTimeout(()=>e.remove(),1000)}
 function scored([n,c,k]){pad.classList.toggle('hot',c>=3);if(n>0){plus((x=>k==='santa'?T('Santa! {0}',x):c>=3?T('{0} x2',x):x)(SIGN(n)));buzz(n>=10?[40,40,90]:45);snd.hit(c)}else if(n<0){plus(SIGN(n),true);snd.bad();buzz([160])}}
 // ---------- the snowball round ----------
-let rd=null;
+let rd=null,pr=null,prOn=false;
+// practice in the lobby: the ornaments that hang on Santa's side of the TV
+function practice(p){pr=p?{T:p.T,r:p.r,t0:performance.now()-p.t*1000}:null;if(pr&&!Range.img.red)Range.load();if(pr&&!prOn){prOn=true;requestAnimationFrame(hang)}}
+function hang(){const c=$('mini');if(!pr||rd){prOn=false;if(!rd)c.width=1;return}const D=Math.min(2,devicePixelRatio||1),w=pad.clientWidth,h=pad.clientHeight,[x,y,rw,rh]=pr.r,W=w/rw,H=h/rh;if(c.width!==Math.round(w*D)||c.height!==Math.round(h*D)){c.width=Math.round(w*D);c.height=Math.round(h*D)}
+ const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);g.translate(-x*W,-y*H);for(const T of pr.T)Range.draw(g,T,(performance.now()-pr.t0)/1000,W,H,D);requestAnimationFrame(hang)}
 function round(s){const d=s.rd,t0=performance.now()-d.t*1000,R=Range.ROUNDS[d.i];
  if(!rd||rd.seed!==d.seed){rd={seed:d.seed,T:Range.plan(d.seed,d.i,d.n,d.lv),live:false,got:0,fx:[]};if(!Range.img.red)Range.load();pad.classList.remove('hot','threw');pad.dataset.bg='d';
   document.body.className='play round';$('f').hidden=true;$('yard').hidden=false;pad.hidden=false;$('h').textContent=T(R.t);buzz([90,60,90]);
   $('worth').replaceChildren(...R.show.map(k=>{const e=el('div',Range.POINTS[k]<0?'bad':''),m=new Image();m.src='t-'+k+'.webp';m.alt=k;e.append(m,SIGN(Range.POINTS[k]));return e}));requestAnimationFrame(tick)}
- pad.style.setProperty('--ar',d.ar);rd.t0=t0;rd.m=d.m;if(d.pl){$('rdL').firstChild.textContent=d.got?N('#'+d.pl[0]):'·';$('rdL').lastChild.textContent=T('of {0} players',d.pl[1])}for(const i of d.gone||[])if(rd.T[i])rd.T[i].hit??=1;
+ pad.style.setProperty('--ar',d.ar);rd.t0=t0;rd.m=d.m!==0;if(d.pl){$('rdL').firstChild.textContent=d.got?N('#'+d.pl[0]):'·';$('rdL').lastChild.textContent=T('of {0} players',d.pl[1])}for(const i of d.gone||[])if(rd.T[i])rd.T[i].hit??=1;
  if(d.got>rd.got){const e=$('rdP').parentNode;e.classList.remove('go2');void e.offsetWidth;e.classList.add('go2')}rd.got=d.got;$('rdP').textContent=N(d.got);
  const pal=s.pals?.find(q=>q[0]===s.pal);if(d.f){$('rdK').firstChild.textContent=N(d.tot);$('rdK').lastChild.textContent=T('total points')}else{$('rdK').firstChild.textContent=s.pals?(pal?pal[1]:T('You')):N(s.slips||5);$('rdK').lastChild.textContent=T(s.pals?(pal?'gets your points':'throw for fun'):'slips in the sack')}}
 function tick(){if(!rd)return;const t=(performance.now()-rd.t0)/1000,live=t>=0&&t<Range.LEN;if(live&&!rd.live){buzz(200);snd.go();$('rdS').textContent=T(line?.open&&!rd.m?'Look at the TV! Drag here to aim, let go to throw.':'Drag to aim, let go to throw.')}else if(t<0){const n=Math.ceil(-t),q=n<=5?N(n):'';if($('cd').textContent!==q){$('cd').textContent=q;$('cd').classList.remove('tick');void $('cd').offsetWidth;$('cd').classList.add('tick');if(q)buzz(35)}$('rdS').textContent=n>5?T(Range.ROUNDS[was.rd?.i??0].s)+' '+T(rd.m&&innerHeight>innerWidth?'Turn your phone sideways to play bigger.':was.rd?.f?'Just for fun. No gifts yet.':'Every point raises your chance.'):T('Starting in {0}',n)}else if(!live&&rd.live)$('rdS').textContent=T(was.rd?.f?'Time!':'Time! Santa is counting the slips.');
