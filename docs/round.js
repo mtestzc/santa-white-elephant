@@ -42,5 +42,5 @@ return{
  // what did this throw hit? Returns the kind and its points, or null
  // (when is the moment to judge by: a phone without a direct line aims at what it saw, not at what is there now)
  hit(x,y,when){if(!G)return null;const n0=now(),t=when??n0;let b=null,q=1,body=null;for(const T of G.T){const m=Range.miss(T,x,y,t,W,H);if(m===-1)body=T;else if(m<q){q=m;b=T}}if(!b)return body?{k:'body',n:0,x,y}:null;const p=Range.at(b,n0,W,H)||Range.at(b,t,W,H);let n=Range.POINTS[b.k],ko=false;
-  if(b.k==='snowman'){b.shk=t;b.hp--;if(b.hp>0)return{k:b.k,n,x,y};n=Range.KO;ko=true}
-  b.hit=t;burst(b,p);return{k:b.k,n,ko,x:p.x,y:p.y}}}})();
+  if(b.k==='snowman'){b.shk=t;b.hp--;if(b.hp>0)return{k:b.k,n,x,y,id:-1};n=Range.KO;ko=true}
+  b.hit=t;burst(b,p);return{k:b.k,n,ko,x:p.x,y:p.y,id:b.id}}}})();

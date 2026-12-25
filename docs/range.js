@@ -1,7 +1,7 @@
 // The targets of the snowball round. The TV and the phones both load this file: the same seed gives the same
 // targets at the same moment, so a phone without a direct line can still draw what is on the TV.
 const Range=(()=>{
-const LEN=20,LEAD=5,FLY=.34; // seconds of play, and of getting ready before it
+const LEN=20,LEAD=8,FLY=.34; // seconds of play, and of getting ready before it
 const POINTS={red:3,green:3,ginger:4,bell:5,star:10,coal:-5,snowman:3},KO=10;
 const ROUNDS=[
  {t:'Warm up',s:'Hit the ornaments and the bells.',mix:'red green red green bell ginger',show:['red','bell','ginger','star']},

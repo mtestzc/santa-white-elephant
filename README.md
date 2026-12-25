@@ -12,17 +12,22 @@ A white elephant gift exchange game for the TV. Santa pulls each player's name f
 4. That player opens a wrapped gift or steals an open one. If your gift is stolen, you open a new one.
 5. Each steal freezes the gift a little more. After three it is locked in ice.
 
+## Just snowballs
+
+"Just play snowballs" on the first screen starts the snowball game alone: no names are drawn and no gifts are involved. Play as many rounds as you like, then press "Start the white elephant". All points go back to zero and the real game begins with the same players.
+
 ## Language
 
-The site is in Farsi and runs right to left. English is still there: use the button in the house rules, or open the page with `?lang=en`. All sentences are in `docs/lang.js`.
+The site is in English. Farsi, right to left, is one button away in the house rules, or open the page with `?lang=fa`. All sentences are in `docs/lang.js`.
 
 ## The snowball round
 
-Before every pick there is a 20 second round. Players aim a crosshair on the TV by dragging on their phone and let go to throw.
+Before every pick there is a 20 second round. Santa counts 5, 4, 3, 2, 1 out loud first (`voice.js` holds the recordings). Players aim a crosshair on the TV by dragging on their phone and let go to throw.
 
 * Ornament 3, gingerbread man 4, bell 5, star 10, Santa's pom pom 5 (once per round), coal minus 5. Three hits in a row count double.
 * There are six kinds of round, from "Warm up" to "Everything at once", and every round is a little faster.
 * Everyone starts with 5 slips in the sack and every point adds one more, so more points always mean a higher chance to be picked.
+* Every phone shows the same targets as the TV, live, so nobody has to watch the TV. The host can switch this off in the house rules to make everyone look up.
 * Players who already had their turn can throw for a friend.
 * While someone chooses a gift, the snowball game stops.
 
@@ -38,7 +43,7 @@ Every sound is made in the browser by `fx.js` (and a small set in `join.html` fo
 * Practice in the lobby: drag to aim, let go to throw. After three snowballs in the face, Santa throws a huge one back and laughs at whoever threw last, by name.
 * Launch fireworks, ring a bell (tap or shake), and shout a message onto the TV.
 * Guess who Santa picks next, and vote on whether the player should open or steal.
-* Bribe Santa with play money, which lands on the TV as a giant banknote. There is no payment behind it. The host can turn it off in the house rules.
+* Bribe Santa. It lands on the TV as a giant banknote. The host can turn it off in the house rules.
 * Play a whole turn: choose or steal a gift and write what was inside.
 
 On the TV itself, clicking anywhere that is not a button throws a snowball too.
