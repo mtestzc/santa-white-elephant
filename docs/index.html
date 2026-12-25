@@ -4,8 +4,8 @@
 <title>Santa's white elephant</title>
 <meta name="claude:search" content="A white elephant gift exchange game for a TV. Names drop into a photo style Santa's sack as paper slips, and he pulls out the next player. Real looking gifts stand on snowy wooden shelves: players open one or steal one, steals land with a snowball, and a gift freezes in ice after three. Night, velvet and warm lights. Also called Yankee swap, Dirty Santa, name picker or gift swap tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gloock&family=Instrument+Sans:wght@500;600;700&family=Lalezar&family=Playpen+Sans+Arabic:wght@700&family=Vazirmatn:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=33">
-<script src="lang.js?v=33"></script>
+<link rel="stylesheet" href="style.css?v=34">
+<script src="lang.js?v=34"></script>
 </head><body data-view="lobby">
 <div id="world" aria-hidden="true">
   <div id="night" class="cover"></div>
@@ -52,6 +52,7 @@
   <form id="gf"><input type="text" id="gn" maxlength="40" autocomplete="off" placeholder="Coffee mug, board game..." aria-labelledby="uw" aria-describedby="gnE" dir="auto"><button class="btn">Put it on the shelf</button><button type="button" class="quiet" id="cancel">Wrap it back up</button><p class="err" id="gnE" aria-live="polite"></p></form>
 </div>
 <div id="crowd" aria-hidden="true"></div>
+<div id="bill" aria-live="polite"><i></i><i></i><i></i><i></i><b dir="auto"></b><span></span></div>
 <div id="shout" aria-live="assertive"><b></b><span></span></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -62,8 +63,9 @@
   <label class="sw">The first player gets one last swap at the end<input type="checkbox" role="switch" id="rFinal"></label>
   <label class="sw">Phones can play along: snowballs, fireworks, bells and shouts<input type="checkbox" role="switch" id="rBalls"></label>
   <label class="sw" id="gameRow">Play a snowball round before each name. More points, higher chance<input type="checkbox" role="switch" id="rGame"></label>
+  <label class="sw" id="bribeRow">Guests can bribe Santa from their phone<input type="checkbox" role="switch" id="rBribe"></label>
   <button class="btn" data-close>Done</button><button class="quiet" id="langB" dir="auto">Switch to English</button></dialog>
 <dialog id="lateD" aria-labelledby="lh"><h2 id="lh">Someone arrived late?</h2><form id="lateF"><div id="lateQ" hidden><div id="qr2"></div><p>They can scan this with their phone, or you can type their name.</p></div><label for="late">Their name goes in the sack, and one more gift goes on the shelf.</label><input type="text" id="late" maxlength="24" autocomplete="off" aria-describedby="lateE" dir="auto"><p class="err" id="lateE" aria-live="polite"></p><button class="btn">Add player</button><button type="button" class="quiet" data-close>Cancel</button></form></dialog>
 
-<script src="qrcode.js?v=33"></script><script src="peerjs.min.js?v=33"></script><script src="fx.js?v=33"></script><script src="rig.js?v=33"></script><script src="santa.js?v=33"></script><script src="range.js?v=33"></script><script src="round.js?v=33"></script><script src="app.js?v=33"></script>
+<script src="qrcode.js?v=34"></script><script src="peerjs.min.js?v=34"></script><script src="fx.js?v=34"></script><script src="rig.js?v=34"></script><script src="santa.js?v=34"></script><script src="range.js?v=34"></script><script src="round.js?v=34"></script><script src="app.js?v=34"></script>
 </body></html>

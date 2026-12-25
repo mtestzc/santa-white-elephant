@@ -38,6 +38,7 @@ Every sound is made in the browser by `fx.js` (and a small set in `join.html` fo
 * Practice in the lobby: drag to aim, let go to throw. After three snowballs in the face, Santa throws a huge one back and laughs at whoever threw last, by name.
 * Launch fireworks, ring a bell (tap or shake), and shout a message onto the TV.
 * Guess who Santa picks next, and vote on whether the player should open or steal.
+* Bribe Santa with play money, which lands on the TV as a giant banknote. There is no payment behind it. The host can turn it off in the house rules.
 * Play a whole turn: choose or steal a gift and write what was inside.
 
 On the TV itself, clicking anywhere that is not a button throws a snowball too.

@@ -1,7 +1,7 @@
 {
 translatePage();handReady();
 const $=i=>document.getElementById(i),KEY='santa-white-elephant',sleep=ms=>new Promise(r=>setTimeout(r,FX.still()?0:ms));
-const fresh=()=>({phase:'lobby',view:'stage',players:[],drawn:[],gifts:[],cur:null,block:null,thefts:{},hist:[],open:true,back:true,final:true,balls:true,sound:true,room:null,code:null,score:{},guess:{},right:{},votes:{},game:true,luck:{},pal:{},played:false,rnd:0,odd:null});
+const fresh=()=>({phase:'lobby',view:'stage',players:[],drawn:[],gifts:[],cur:null,block:null,thefts:{},hist:[],open:true,back:true,final:true,balls:true,sound:true,room:null,code:null,score:{},guess:{},right:{},votes:{},game:true,luck:{},pal:{},played:false,rnd:0,odd:null,bribe:true,paid:{}});
 // phases: lobby, draw (Santa picks a name), turn (open or steal), final (first player's swap), done
 let S=fresh(),busy=false,api=false,unwrapping=null;
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.players))S={...S,...o}}catch{}
@@ -49,7 +49,7 @@ function render(){save();
  document.body.dataset.view=v;shown=v;
  Round.practice(v==='lobby'&&S.balls);if(v==='lobby')lobby();else if(v==='board')board(changed);else stage(changed);
  $('undo').hidden=!S.hist.length;$('lateB').hidden=v==='lobby';$('rulesB').hidden=v!=='lobby';
- $('waves').style.display=S.sound?'':'none';$('mute').style.display=S.sound?'none':'';$('soundB').setAttribute('aria-pressed',S.sound);sync()}
+ $('waves').style.display=S.sound?'':'none';$('mute').style.display=S.sound?'none':'';$('soundB').setAttribute('aria-pressed',S.sound);sync();showTip()}
 const slips=new Map();
 function fitSlips(){const b=$('slips'),n=Math.max(6,S.players.length),tall=b.clientHeight||240;b.style.setProperty('--fs',Math.round(Math.max(18,Math.min(26+innerWidth*.012,Math.sqrt(b.clientWidth*Math.max(200,innerWidth<=860?320:tall)/(n*13.5)))))+'px')}
 function lobby(){const n=S.players.length;ranks();st.remove('dig','show');Santa.rest();
@@ -81,7 +81,7 @@ function finale(changed){const wish=T('Merry\nChristmas!');if(Santa.ok){if(chang
  const top=Math.max(0,...S.gifts.map(g=>g.steals)),th=Math.max(0,...Object.values(S.thefts)),A=(i,t,x)=>{const d=el('div','',t),b=el('b','',x);b.dir='auto';d.append(b);d.style.setProperty('--i',i);return d};
  if(top)$('awards').append(A(0,T('Most wanted gift'),list(S.gifts.filter(g=>g.steals===top).map(g=>g.name))));const kings=Object.keys(S.thefts).filter(k=>S.thefts[k]===th);if(th&&kings.length<3)$('awards').append(A(1,T('Biggest thief, {0}',plural(th,'steal')),list(kings.map(name))));
  const best=(o,min)=>{const m=Math.max(0,...Object.values(o));const k=Object.keys(o).filter(i=>o[i]===m&&name(i));return m>=min&&k.length&&k.length<4?[m,list(k.map(name))]:null},aim=best(S.score,1),know=best(S.right,1);
- if(aim)$('awards').append(A(2,T('Best snowball aim, {0}',plural(aim[0],'point')),aim[1]));if(S.odd&&S.odd.pct<25&&name(S.odd.id))$('awards').append(A(4,T('Luckiest pick, {0} chance',PCT(Math.max(1,Math.round(S.odd.pct)))),name(S.odd.id)));if(know)$('awards').append(A(3,T('Best at guessing, {0} right',know[0]),know[1]));
+ if(aim)$('awards').append(A(2,T('Best snowball aim, {0}',plural(aim[0],'point')),aim[1]));if(S.odd&&S.odd.pct<25&&name(S.odd.id))$('awards').append(A(4,T('Luckiest pick, {0} chance',PCT(Math.max(1,Math.round(S.odd.pct)))),name(S.odd.id)));const rich=S.players.map(p=>[S.paid[p.id]||0,p.name]).sort((a,b)=>b[0]-a[0])[0];if(rich?.[0])$('awards').append(A(5,T('Biggest bribe, {0}',USD(rich[0])),rich[1]));if(know)$('awards').append(A(3,T('Best at guessing, {0} right',know[0]),know[1]));
  $('pick').hidden=false;text('pick',T('See who got what'));$('pick').onclick=()=>{S.view='board';render()};
  if(changed){FX.gust();FX.finale();for(let i=0;i<7;i++)setTimeout(()=>document.body.dataset.view==='finale'&&FX.confetti(innerWidth*(.12+.76*Math.random()),innerHeight*(.35+.3*Math.random()),70),350+i*420);for(let i=0;i<6;i++)setTimeout(()=>document.body.dataset.view==='finale'&&FX.firework({}),2600+i*650);setTimeout(()=>{if(document.body.dataset.view==='finale'){Santa.laugh();FX.hoho()}},2300)}}
 
@@ -158,7 +158,7 @@ let peer=null,tries=0;const phones=new Map(S.players.filter(p=>p.from).map(p=>[p
 const lines=new Map(),sent=new Map();
 const send=(to,md)=>{const l=lines.get(to);if(l?.open){l.send(md);return}if(!peer?.open)return;const r=peer.connect(to,{metadata:md});setTimeout(()=>r?.close(),7000)},tell=(id,md)=>{const p=phones.get(id);if(p)send(p,md)};
 // what one phone needs to know to draw its screen
-function news(p){const turn=S.cur===p.id&&(S.phase==='turn'||S.phase==='final'),g=S.gifts.find(x=>x.owner===p.id),s={ph:S.phase,turn,gift:g?.name||null,cur:name(S.cur),fun:!S.balls?0:paused()?1:2,pts:S.score[p.id]||0,bg:document.body.dataset.view==='lobby'?'l':document.body.dataset.view==='board'?'b':'d',ar:+(innerWidth/innerHeight).toFixed(2),col:colorOf(p)};
+function news(p){const turn=S.cur===p.id&&(S.phase==='turn'||S.phase==='final'),g=S.gifts.find(x=>x.owner===p.id),s={ph:S.phase,turn,gift:g?.name||null,cur:name(S.cur),fun:!S.balls?0:paused()?1:2,pts:S.score[p.id]||0,bg:document.body.dataset.view==='lobby'?'l':document.body.dataset.view==='board'?'b':'d',ar:+(innerWidth/innerHeight).toFixed(2),col:colorOf(p),tip:canTip(p)};
  if(S.phase==='draw'&&gaming()){if(waiting().includes(p)){if(waiting().length>1){s.slips=slipsOf(p.id);s.pct=pct(p.id);s.luck=S.luck[p.id]||0}}else if(waiting().length>1){s.pals=waiting().map(q=>[q.id,q.name]);s.pal=palOf(p)?.id||null}}
  if(Round.on){s.rd={i:S.rnd%Range.ROUNDS.length,seed:seed,lv:S.rnd,n:crew(),got:got[p.id]||0};if(!lines.get(phones.get(p.id))?.open)s.rd.gone=Round.gone;return s}
  if(turn){const fin=S.phase==='final';s.fin=fin;s.ask=asking;if(mustOpen()){const b=S.gifts.find(x=>x.id===S.block);s.lost=[b?.name,name(b?.owner)]}
@@ -181,6 +181,7 @@ function hear(from,md){const p=S.players.find(x=>phones.get(x.id)===from);if(!p|
  if(typeof md.bet==='string'&&S.phase==='draw'&&!busy&&waiting().some(q=>q.id===md.bet)){S.guess={...S.guess,[p.id]:md.bet};save();leftText();sync();return}
  if(!S.balls||(paused()&&md.shout==null))return;const t=Date.now();if(t-(pace.get(from)||0)<330)return;pace.set(from,t);const i=S.players.indexOf(p);if(Round.on&&!md.ball)return;
  if(md.ball)toss(num(md.x,.2+Math.random()*.6),num(md.y,.15+Math.random()*.5),p,md.t);
+ else if(md.pay!=null)tip(p,md.pay);
  else if(md.fire)FX.firework({who:p.name,c:i});
  else if(md.bell)FX.ring(p.name,i);
  else if(Number.isInteger(md.shout)&&SHOUTS[md.shout])bubble(p.name,T(SHOUTS[md.shout]))}
@@ -222,7 +223,7 @@ function tally(){const w=waiting().slice().sort((a,b)=>(S.luck[b.id]||0)-(S.luck
 function odds(){const e=$('odds'),yes=S.phase==='draw'&&S.played&&gaming()&&waiting().length>1;e.hidden=!yes;if(!yes)return;const w=waiting().map(p=>[p,slipsOf(p.id),pct(p.id)]).sort((a,b)=>b[1]-a[1]),max=w[0][1];
  e.replaceChildren(el('h3','',T('Chance to be next')),...w.slice(0,8).map(([p,k,c],i)=>{const d=el('div','odd'),n=el('b','',p.name),bar=el('span'),v=el('i','',c);n.dir='auto';bar.style.setProperty('--w',k/max);bar.style.setProperty('--c',colorOf(p));d.style.setProperty('--i',i);d.append(n,bar,v);return d}));if(w.length>8)e.append(el('p','',T('and {0} more',w.length-8)))}
 let halt=0;
-async function playRound(){if(busy||S.phase!=='draw')return;busy=true;const me=++halt,i=S.rnd%Range.ROUNDS.length,r=Range.ROUNDS[i];FX.wake();FX.clear();seed=rand(2**31);got={};streak={};once={};for(const c of cards.values())c.remove();cards.clear();
+async function playRound(){if(busy||S.phase!=='draw')return;busy=true;const me=++halt,i=S.rnd%Range.ROUNDS.length,r=Range.ROUNDS[i];FX.wake();FX.clear();seed=rand(2**31);$('bill').classList.remove('on');got={};streak={};once={};for(const c of cards.values())c.remove();cards.clear();
  const free=waiting().filter(p=>!phones.has(p.id));solo=free[0]?.id||null;$('pick').hidden=$('skip').hidden=$('left').hidden=$('odds').hidden=$('undo').hidden=true;document.body.classList.add('round');Santa.rest();say('');tally();
  $('noPhone').hidden=!free.length;$('rT').textContent=T(r.t);$('rS').textContent=T(r.s);$('rL').replaceChildren(...r.show.map(k=>{const d=el('div',Range.POINTS[k]<0?'bad':''),m=new Image();m.src='t-'+k+'.webp';m.alt=k;d.append(m,el('b','',SIGN(Range.POINTS[k])));return d}));$('intro').hidden=false;
  Round.start({i,seed,n:crew(),lv:S.rnd});FX.reveal();FX.whoosh();sync();const ok=()=>me===halt;
@@ -250,6 +251,12 @@ function faced(p){const t=Date.now();faces++;if(faces<3||t-lastBack<7000||t-last
 function strikeBack(p){if((busy&&!Round.live)||paused()||!onSanta())return;Santa.laugh();FX.haha(p?.name);const r=$('santa').getBoundingClientRect(),up=document.body.dataset.view==='finale',m=Math.min(innerWidth,innerHeight);
  setTimeout(()=>FX.ball({x0:r.left+r.width*(up?.75:.66),y0:r.top+r.height*(up?.34:.62),x1:innerWidth*(Round.on?.3+Math.random()*.4:S.phase==='lobby'?.42:.5),y1:innerHeight*.46,r0:9,r1:m*(Round.on?.2:.27),d:.62,stick:true,life:Round.on?2.4:4.2,who:T('Ha ha ha!')+(p?'\n'+p.name:''),done:()=>{play($('app'),'jolt',500);FX.crash(.2);if(p)tell(p.id,{back:1})}}),650)}
 function ranks(){const e=$('ranks'),top=Object.entries(S.score).filter(([i])=>name(i)).sort((a,b)=>b[1]-a[1]).slice(0,3);e.replaceChildren(...(top.length?[el('b','',T('Snowball practice')),...top.map(([i,n])=>{const d=el('span','',name(i));d.dir='auto';d.append(el('i','',N(n)));return d})]:[el('span','tip',T('Click Santa or the ornaments.'))]))}
+// Santa's tip jar: play money from the phones, shown on the TV
+const canTip=p=>S.balls&&S.bribe&&(S.phase==='lobby'||(S.phase==='draw'&&waiting().length>1&&waiting().includes(p)));
+const jar=[],tipped=new Map();let billOn=false;
+function tip(p,v){const n=Math.round(Number(v)),t=Date.now();if(!canTip(p)||!(n>=10&&n<=9999)||t-(tipped.get(p.id)||0)<2500)return;tipped.set(p.id,t);S.paid={...S.paid,[p.id]:(S.paid[p.id]||0)+n};save();jar.push([p.name,n]);if(jar.length>8)jar.shift();showTip()}
+function showTip(){if(billOn||!jar.length||busy||unwrapping!=null||paused()||!['lobby','draw'].includes(S.phase))return;billOn=true;const[who,n]=jar.shift(),e=$('bill');e.querySelector('b').textContent=who;e.style.setProperty('--z',Math.min(1,11/[...who].length));e.querySelector('span').textContent=T('{0} paid {1} to get a higher chance!',who,USD(n));for(const i of e.querySelectorAll('i'))i.textContent=USD(n);
+ e.classList.remove('on');void e.offsetWidth;e.classList.add('on');FX.cash();FX.money(Math.min(70,16+Math.round(n/4)));if(onSanta()){Santa.laugh();setTimeout(FX.hoho,900)}setTimeout(()=>{e.classList.remove('on');billOn=false;setTimeout(showTip,250)},jar.length?2900:4200)}
 function bubble(who,t){const e=el('div','say'),b=el('b','',who);b.dir='auto';e.append(b,t);FX.click();e.style.left=6+Math.random()*68+'%';e.style.setProperty('--r',(Math.random()*8-4)+'deg');$('crowd').append(e);FX.paper();setTimeout(()=>e.remove(),4200);while($('crowd').children.length>14)$('crowd').firstChild.remove()}
 function poll(){const v=Object.values(S.votes),n=v.length,st_=v.filter(x=>x==='s').length,e=$('poll');e.hidden=!n||S.phase!=='turn'||mustOpen();if(e.hidden)return;e.style.setProperty('--s',(st_+.35)/(n+.7));e.children[0].textContent=T('Open {0}',n-st_);e.children[1].textContent=T('Steal {0}',st_)}
 // on the big screen, any click that isn't on a control is a snowball too
@@ -279,13 +286,13 @@ $('nm').oninput=()=>$('nmE').textContent='';$('late').oninput=()=>$('lateE').tex
 $('start').onclick=()=>{if(S.players.length<2){$('nmE').textContent=T('Add at least two players to start.');$('nm').focus();return}if(api&&S.room)call('rooms/'+S.room.code+'/close','POST',{}).catch(()=>{});FX.wake();FX.gust();S.score={};S.luck={};S.pal={};S.phase='draw';S.view='stage';render()};
 $('undo').onclick=()=>{if(busy)return;const h=S.hist.pop();if(!h)return;Object.assign(S,JSON.parse(h));S.view=S.phase==='draw'?(shown==='board'?'board':'stage'):'board';S.votes={};render()};
 $('lateB').onclick=()=>{$('late').value='';$('lateE').textContent='';$('lateD').showModal()};$('lateF').onsubmit=e=>{e.preventDefault();if(!busy&&addPlayer($('late').value,'lateE')){$('lateD').close();FX.paper()}};
-const rules={rOpen:'open',rBack:'back',rFinal:'final',rBalls:'balls',rGame:'game'},syncRules=()=>{for(const k in rules)$(k).checked=S[rules[k]];$('backRow').hidden=S.open;$('gameRow').hidden=!S.balls};
+const rules={rOpen:'open',rBack:'back',rFinal:'final',rBalls:'balls',rGame:'game',rBribe:'bribe'},syncRules=()=>{for(const k in rules)$(k).checked=S[rules[k]];$('backRow').hidden=S.open;$('gameRow').hidden=$('bribeRow').hidden=!S.balls};
 for(const k in rules)$(k).onchange=e=>{S[rules[k]]=e.target.checked;save();syncRules()};$('langB').onclick=()=>{try{localStorage.setItem('santa-lang',FARSI?'en':'fa')}catch{}location.href=location.pathname+'?lang='+(FARSI?'en':'fa')};$('rulesB').onclick=()=>{syncRules();$('rulesD').showModal()};
 $('soundB').onclick=()=>{S.sound=!S.sound;FX.sound=S.sound;render();if(S.sound)FX.reveal()};
 $('fullB').hidden=!document.documentElement.requestFullscreen;$('fullB').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})};
 function askReset(){if(busy)return;const n=S.players.length;$('rp').textContent=T(S.phase==='lobby'?'This takes every name out of the sack.':'This clears every gift and every steal. You can’t undo it.');$('rSame').hidden=S.phase==='lobby'||!n;$('resetD').showModal()}
-function restart(keep){halt++;Round.stop();FX.hush();document.body.classList.remove('round');$('intro').hidden=true;$('last').textContent='';for(const c of cards.values())c.remove();cards.clear();const{open,back,final,balls,sound,code,game}=S,players=keep?S.players.map(p=>({id:p.id,name:p.name,from:p.from})):[];if(!keep){for(const p of S.players)tell(p.id,{reset:1});phones.clear();sent.clear()}
- S={...fresh(),open,back,final,balls,sound,code,game,players};dropped=false;busy=false;shape='';slots.length=0;$('shelves').replaceChildren();$('resetD').close();FX.gust();if(api){$('join').hidden=true;openRoom()}render();if(!keep)$('nm').focus()}
+function restart(keep){halt++;Round.stop();FX.hush();document.body.classList.remove('round');$('intro').hidden=true;$('last').textContent='';for(const c of cards.values())c.remove();cards.clear();const{open,back,final,balls,sound,code,game,bribe}=S,players=keep?S.players.map(p=>({id:p.id,name:p.name,from:p.from})):[];if(!keep){for(const p of S.players)tell(p.id,{reset:1});phones.clear();sent.clear()}
+ S={...fresh(),open,back,final,balls,sound,code,game,bribe,players};dropped=false;busy=false;shape='';slots.length=0;$('shelves').replaceChildren();$('resetD').close();FX.gust();if(api){$('join').hidden=true;openRoom()}render();if(!keep)$('nm').focus()}
 $('resetB').onclick=askReset;$('rSame').onclick=()=>restart(true);$('rAll').onclick=()=>restart(false);
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{if(e.target===d)d.close()};
